@@ -1,0 +1,43 @@
+body { display: flex;
+  align-items: center; 
+  justify-content: center;
+  min-height: 100vh;
+}
+
+
+.signup-group{background-color: lightblue;
+ 
+ text-align: center;
+ padding:65px;
+ width: 280px;
+ height:300px
+
+}
+
+
+.signup-item{
+    text-align: left;
+    padding:5px
+   
+}
+
+.signup-item label{
+    font-size: 18px
+}
+
+
+.signup-item input{
+    height: 20px;
+    width:200px;
+   
+}
+
+
+.signup-button{
+    height: 35px;
+    width:150px;
+    padding:5px;
+    font-size:18px ;
+   
+}
+
