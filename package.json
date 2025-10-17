@@ -1,0 +1,15 @@
+{
+  "name": "foodable",
+  "version": "1.0.0",
+  "description": "CS467 Capstone",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Denyse Tolentino, Matthew Holmstrom, Muhammad Akbar",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0",
+    "forever": "^4.0.3"
+  }
+}
