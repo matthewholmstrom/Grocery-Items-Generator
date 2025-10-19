@@ -9,6 +9,7 @@
   "author": "Denyse Tolentino, Matthew Holmstrom, Muhammad Akbar",
   "license": "ISC",
   "dependencies": {
+    "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "forever": "^4.0.3",
     "mysql": "^2.18.1",
