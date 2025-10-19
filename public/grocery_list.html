@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+
+
+
+    <title> Manage Grocery Lists</title>
+    <link rel="stylesheet" href = "style.css">
+
+    
+</head>
+<body >
+     
+
+      <header>
+        <div class = "signout">
+              <a href = "index.html">Sign Out</a>
+        </div>
+
+        <h1 class="greeting"> Manage Grocery Lists</h1>
+        <nav class = "navigation">
+    
+        <a href ="grocery_list_db.html">Database</a>
+        <a href ="dashboard.html">Dashboard</a>
+        <a href ="settings.html">Profile Settings</a>
+        <a href ="index.html">Home</a>
+        </nav>
+    </header>
+
+
+    <section class="dashboard-group">
+
+
+        <section class = "dashboard-item">
+<h2> Create a Grocery List </h2>
+
+<form action= "profile.html" method="post" target= "_blank" id ="signup">
+
+        <div class = "signup-item">
+
+            <label for="list-name">Grocery List Name:</label>
+            <input type="text" id="list-name" name="list-name" placeholder= "My favorite list"required><br><br>
+
+            <label for="date">Date:</label>
+            <input type="date" id="date" name="date" placeholder= "10/16/2025" required><br><br>
+
+             
+            <label for="grocery-list">Enter Grocery List:</label>
+            <textarea id="grocery-list" name="grocery-list" placeholder="Grocery list goes here." required></textarea><br><br>
+            
+            
+        </div>
+
+        <button type ="submit" class = "signup-button" >Create</button>
+
+      
+    </form>
+
+        </section>
+
+              <section class = "dashboard-item">
+
+<h2> View Grocery Lists</h2>
+<button type = "submit" id = "get-list-manually" >View</button>
+
+<div id = "grocery-lists"></div>
+
+        </section>
+
+
+
+        <section class = "dashboard-item">
+<h2> Edit a Grocery List </h2>
+
+<form action= "profile.html" method="post" target= "_blank" id ="signup">
+
+        <div class = "signup-item">
+
+
+
+            <label for="list-id">Enter Grocery List ID:</label>
+            <input type="text" id="list-name" name="list-name"  required><br><br>
+
+            <label for="list-name">Grocery List Name:</label>
+            <input type="text" id="list-name" name="list-name" placeholder= "My favorite list" required><br><br>
+
+            <label for="date">Date:</label>
+            <input type="date" id="date" name="date" placeholder= "10/16/2025" required><br><br>
+
+            <label for="grocery-list">Enter Grocery List:</label>
+            <textarea id="grocery-list" name="grocery-list" placeholder="Grocery list goes here." required></textarea><br><br>
+            
+            
+        </div>
+
+        <button type ="submit" class = "signup-button" >Edit</button>
+
+      
+    </form>
+
+        </section>
+
+
+
+                  <section class = "dashboard-item">
+<h2> Delete Grocery List</h2>
+
+       <label for="delete-list">Enter Grocery List ID:</label>
+            <input type="text" id="delete-list" name="delete-list" required><br><br>
+<button type = "submit" id = "delete-button" >Delete</button>
+        </section>
+
+
+    </section>
+
+</body>
+</html>
+  
+
