@@ -1,0 +1,102 @@
+[
+    {
+      "title": "Affordable Healthy Picks (≤ $60, Seattle)",
+      "items": [
+        {
+          "upc": "0001111045678",
+          "name": "Brown Rice, 2 lb",
+          "qtySuggested": "1 bag",
+          "storeId": "kroger:123",
+          "storeName": "Kroger - Pike St",
+          "unitPrice": 2.49,
+          "extendedPrice": 2.49,
+          "category": "carb",
+          "tags": ["whole-grain", "fiber"]
+        },
+        {
+          "upc": "0001111048888",
+          "name": "Chicken Breast, Boneless 3 lb",
+          "qtySuggested": "1 pack",
+          "storeId": "kroger:123",
+          "storeName": "Kroger - Pike St",
+          "unitPrice": 3.99,
+          "extendedPrice": 11.97,
+          "category": "protein",
+          "tags": ["high-protein", "lean"]
+        },
+        {
+          "upc": "0001111042222",
+          "name": "Greek Yogurt, Plain 32 oz",
+          "qtySuggested": "1 container",
+          "storeId": "kroger:123",
+          "storeName": "Kroger - Pike St",
+          "unitPrice": 4.49,
+          "extendedPrice": 4.49,
+          "category": "dairy",
+          "tags": ["high-protein"]
+        },
+        {
+          "upc": "0001111043333",
+          "name": "Frozen Mixed Vegetables, 16 oz",
+          "qtySuggested": "2 bags",
+          "storeId": "kroger:123",
+          "storeName": "Kroger - Pike St",
+          "unitPrice": 1.49,
+          "extendedPrice": 2.98,
+          "category": "vegetable",
+          "tags": ["fiber", "vitamins"]
+        },
+        {
+          "upc": "0001111044444",
+          "name": "Oats, Old-Fashioned 42 oz",
+          "qtySuggested": "1 canister",
+          "storeId": "kroger:123",
+          "storeName": "Kroger - Pike St",
+          "unitPrice": 3.49,
+          "extendedPrice": 3.49,
+          "category": "breakfast",
+          "tags": ["whole-grain", "low-sugar"]
+        },
+        {
+          "upc": "0001111049999",
+          "name": "Apples, Fuji (per lb)",
+          "qtySuggested": "3 lb",
+          "storeId": "kroger:123",
+          "storeName": "Kroger - Pike St",
+          "unitPrice": 1.79,
+          "extendedPrice": 5.37,
+          "category": "fruit",
+          "tags": ["fiber", "vitamin-c"]
+        }
+      ],
+      "estimatedTotal": 30.79,
+      "notes": "Balanced grocery list under budget; includes lean protein, whole grains, and fruit. All items available at Kroger - Pike St."
+    },
+    {
+      "title": "High-Protein Grocery Plan (≤ $80)",
+      "items": [
+        { "upc": "000111101234", "name": "Chicken Breast, 5 lb", "qtySuggested": "1 pack", "storeId": "safeway:9", "storeName": "Safeway - Bellevue", "unitPrice": 4.39, "extendedPrice": 21.95, "category": "protein", "tags": ["lean", "high-protein"] },
+        { "upc": "000111102345", "name": "Eggs, Dozen", "qtySuggested": "2 cartons", "storeId": "safeway:9", "storeName": "Safeway - Bellevue", "unitPrice": 2.79, "extendedPrice": 5.58, "category": "protein", "tags": ["high-protein", "cheap-protein"] },
+        { "upc": "000111103456", "name": "Cottage Cheese, Low Fat 16 oz", "qtySuggested": "2 tubs", "storeId": "safeway:9", "storeName": "Safeway - Bellevue", "unitPrice": 3.49, "extendedPrice": 6.98, "category": "dairy", "tags": ["high-protein"] },
+        { "upc": "000111104567", "name": "Spinach, Fresh 10 oz", "qtySuggested": "3 bags", "storeId": "safeway:9", "storeName": "Safeway - Bellevue", "unitPrice": 1.99, "extendedPrice": 5.97, "category": "vegetable", "tags": ["iron", "fiber"] },
+        { "upc": "000111105678", "name": "Brown Rice, 2 lb", "qtySuggested": "2 bags", "storeId": "safeway:9", "storeName": "Safeway - Bellevue", "unitPrice": 2.69, "extendedPrice": 5.38, "category": "carb", "tags": ["whole-grain"] },
+        { "upc": "000111106789", "name": "Protein Bar (Box of 6)", "qtySuggested": "1 box", "storeId": "safeway:9", "storeName": "Safeway - Bellevue", "unitPrice": 7.99, "extendedPrice": 7.99, "category": "snack", "tags": ["protein", "grab-and-go"] }
+      ],
+      "estimatedTotal": 53.85,
+      "notes": "Focused on affordable, high-protein staples with greens and complex carbs. Avoided peanuts as per allergy settings."
+    },
+    {
+      "title": "Vegetarian Low-Sugar Basket (≤ $65)",
+      "items": [
+        { "upc": "000111109999", "name": "Tofu, Firm 14 oz", "qtySuggested": "3 packs", "storeId": "wholefoods:777", "storeName": "Whole Foods - U District", "unitPrice": 2.79, "extendedPrice": 8.37, "category": "protein", "tags": ["vegan","high-protein"] },
+        { "upc": "000111108888", "name": "Quinoa, 1 lb", "qtySuggested": "1 bag", "storeId": "wholefoods:777", "storeName": "Whole Foods - U District", "unitPrice": 5.99, "extendedPrice": 5.99, "category": "carb", "tags": ["whole-grain","low-sugar"] },
+        { "upc": "000111107777", "name": "Lentils, Dry 1 lb", "qtySuggested": "2 bags", "storeId": "wholefoods:777", "storeName": "Whole Foods - U District", "unitPrice": 1.99, "extendedPrice": 3.98, "category": "protein", "tags": ["fiber","vegan"] },
+        { "upc": "000111106666", "name": "Broccoli, Fresh 1 lb", "qtySuggested": "2 lb", "storeId": "wholefoods:777", "storeName": "Whole Foods - U District", "unitPrice": 1.89, "extendedPrice": 3.78, "category": "vegetable", "tags": ["vitamin-c","fiber"] },
+        { "upc": "000111105555", "name": "Unsweetened Almond Milk 64 oz", "qtySuggested": "2 cartons", "storeId": "wholefoods:777", "storeName": "Whole Foods - U District", "unitPrice": 3.49, "extendedPrice": 6.98, "category": "beverage", "tags": ["low-sugar","dairy-free"] },
+        { "upc": "000111104444", "name": "Rolled Oats 42 oz", "qtySuggested": "1 bag", "storeId": "wholefoods:777", "storeName": "Whole Foods - U District", "unitPrice": 4.49, "extendedPrice": 4.49, "category": "breakfast", "tags": ["whole-grain"] }
+      ],
+      "estimatedTotal": 33.59,
+      "notes": "Vegetarian and low-sugar list emphasizing plant proteins and whole grains. Fits within budget for 1–2 people."
+    }
+  ]
+  
