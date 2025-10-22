@@ -1,0 +1,202 @@
+.welcome-body { display: flex;
+  align-items: center; 
+  justify-content: center;
+  min-height: 100vh;
+  background-color: lightblue;
+}
+
+
+.welcome-body{
+
+display: flex;
+  align-items: center; 
+  justify-content: center;
+  min-height: 100vh;
+
+}
+
+
+.welcome-group{
+    background-color: white;
+     text-align: center;
+ padding:65px;
+ width: 280px;
+ height:200px
+
+}
+
+
+.welcome-item {
+    margin-top: 30px;
+}
+
+.welcome-item a {
+    margin-left: 10px;
+    margin-right: 10px;
+    border: 2px solid black;
+    padding: 10px 10px;
+   
+}
+
+
+
+
+.signup-group{background-color: white;
+ 
+ text-align: center;
+ padding:65px;
+ width: 280px;
+ height:300px
+
+}
+
+
+.signup-item{
+    text-align: left;
+    padding:5px
+   
+}
+
+.signup-item label{
+    font-size: 18px
+}
+
+
+.signup-item input{
+    height: 20px;
+    width:200px;
+   
+}
+
+
+.signup-button{
+    height: 35px;
+    width:150px;
+    padding:5px;
+    font-size:18px ;
+   
+}
+
+
+
+.login-group{background-color: white;
+ 
+ text-align: center;
+ padding:65px;
+ width: 280px;
+ height:285px
+
+}
+
+
+.login-item{
+    text-align: left;
+    padding:5px
+   
+}
+
+.login-item label{
+    font-size: 18px
+}
+
+
+.login-item input{
+    height: 20px;
+    width:200px;
+   
+}
+
+
+
+.login-button{
+    height: 35px;
+    width:150px;
+    padding:5px;
+    font-size:18px ;
+   
+}
+
+
+
+
+
+
+.profile-group{background-color: white;
+ 
+ text-align: center;
+ padding:65px;
+ width: 280px;
+ height:300x
+
+}
+
+
+.profile-item{
+    text-align: left;
+    padding:5px
+   
+}
+
+.profile-item label{
+    font-size: 18px
+}
+
+
+.profile-item input{
+    height: 20px;
+    width:200px;
+   
+}
+
+
+
+.profile-group button{
+    height: 35px;
+    width:150px;
+    padding:5px;
+    font-size:16px ;
+   
+}
+
+body {
+margin:0;
+background-color: lightblue;
+}
+
+
+header{display:flex;
+justify-content: space-between;
+align-items: center;
+background-color: white;
+padding-bottom: 10px;
+padding-top: 10px;
+
+
+}
+
+.greeting{
+    font-size: 23px;
+}
+
+
+
+.dashboard-group{
+    display: flex;
+    align-items: center;
+    padding: 40px;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 10px;
+     
+}
+
+
+.dashboard-item{
+
+    text-align: center;
+    padding: 25px;
+    background-color: white;
+    border-radius: 8px;
+    width:500px
+}
+
