@@ -1,0 +1,163 @@
+   <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+
+
+
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+
+    
+   
+</head>
+   
+   
+   
+   
+   <header>
+            <a href="/profiles">Profiles</a> 
+            <a href="/homepage">Home</a> 
+            <a href="/signup">Sign Up</a> 
+            <a href ="/grocery_list">Grocery Lists</a>
+            <a href ="/dashboard">Dashboard</a>
+             <a href ="/food">Foods</a>
+             <a href ="/grocery_items">Grocery List Items</a>
+        </header>
+
+
+        <div class = "dashboard-group">
+        <h1>Profile Page</h1>
+
+
+
+        <!-- index.hbs -->
+<p>Please enter your profile information below and click submit.</p>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+
+
+{{!-- Create a table --}}
+<table id="profile-table">
+
+    {{!-- Header section --}}
+    <thead>
+
+        {{!-- For just the first row, we print each key of the row object as a header cell so we
+        know what each column means when the page renders --}}
+        <tr>
+            {{#each data.[0]}}
+            <th>
+                {{@key}}
+            </th>
+            {{/each}}
+            <th>delete</th>
+        </tr>
+    </thead>
+
+    {{!-- Body section --}}
+    <tbody>
+
+        {{!-- For each row, print the id, fname, lname, homeworld and age, in order --}}
+        {{#each data}}
+        <tr data-value={{this.id}}>
+            <td>{{this.diet_type}}</td>
+            <td>{{this.allergies}}</td>     
+            <td>{{this.goal}}</td>
+            <td>{{this.users_id}}</td>
+            <td>{{this.id}}</td>
+            
+            <td><button onclick="deletePerson({{this.id}})">Delete</button></td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<script src="./js/delete_profile.js"></script>
+
+<!-- /views/index.hbs -->
+<h2>Adding Data using an HTML form</h2>
+<p>To add a new person, please enter their information below and click `Submit`!</p>
+<form id="add-profile-form" method="POST" action="/add-profile-form">
+    
+    
+    <label for="input-diet_type">Diet Type: </label>
+    <input type="text" name="input-diet_type" id="input-diet_type-ajax">
+    
+    <label for="input-allergies">Allergies: </label>
+    <input type="text" name="input-allergies" id="input-allergies-ajax">
+
+     <label for="input-goal">Goal: </label>
+    <input type="text" name="input-goal" id="input-goal-ajax">
+      
+    <label for="input-users_id">Users ID: </label>
+    <input type="text" name="input-users_id" id="input-users_id-ajax">
+      
+    
+
+    <input type="submit">
+</form>
+
+
+<!-- /views/index.hbs -->
+
+{{!-- Form to add a record to the table  --}}
+<h2>Adding Data with AJAX</h2>
+<p>To add a new person, please enter their information below and click 'Submit'!</p>
+<form id="add-profile-form-ajax">
+    <label for="input-diet_type">Diet Type: </label>
+    <input type="text" name="input-diet_type" id="input-diet-type">
+    
+    <label for="input-allergies">Last Name: </label>
+    <input type="text" name="input-allergies" id="input-allergies">
+
+    
+    <label for="input-goal">Last Name: </label>
+    <input type="text" name="input-goal" id="input-goal">
+
+
+    <label for="input-users_id">User ID: </label>
+     <input type="number" name="input-users_id" id="input-users_id">
+   
+
+
+    <input type="submit">
+</form>
+
+{{!-- Embed our javascript to handle the DOM manipulation and AJAX request --}}
+<script src="./js/add_profile.js"></script>
+
+
+<h2>Search Using an HTML Form</h2>
+<p>Search by last name using the field below. Partial last names are OK too!</p>
+<form id="search-profile-html" method='GET' action='/'>
+    <label for="input-allergies">Search by Last Name: </label>
+    <input type="text" name="allergies" id="input-allergies-html-search">
+    
+    <input type="submit">
+    <a href='/'><button>Reset</button></a>
+</form>
+
+<h2>Updating A User's HomeWorld Form</h2>
+<p>To update a specific user's homeworld select their name from the drop-down menu on the left and their desired homeworld from the drop down menu on the right</p>
+<form id="update-profile-form-ajax">
+
+    <label for="input-fullname">Full name: </label>
+    <select name="input-fullname" id="mySelect">
+        <option value="test">Select a Person</option>
+        {{#each data}}
+        <option value="{{this.id}}">{{this.id}}</option>
+        {{/each}}
+    </select>
+
+    <label for="input-homeworld">Homeworld: </label>
+    <select name="input-homeworld" id="input-homeworld-update">
+        <option>Select a Planet</option>
+        {{#each users}}
+        <option value="{{this.id}}">{{this.users_id}}</option>
+        {{/each}}
+    </select>
+    <input type="submit">
+
+</form>
+
+<script src="./js/update_profile.js"></script>
+
+</div>
