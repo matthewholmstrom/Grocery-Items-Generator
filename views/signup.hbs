@@ -1,0 +1,80 @@
+
+
+ <nav>
+            <a href="/profiles">Profiles</a> 
+            <a href="/homepage">Homepage</a> 
+            <a href="/signup">sign up</a> 
+        </nav>
+        <h1>Signup Page</h1>
+
+
+<!-- index.hbs -->
+
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+
+
+{{!-- Create a table --}}
+<table id="user-table">
+
+    {{!-- Header section --}}
+    <thead>
+
+        {{!-- For just the first row, we print each key of the row object as a header cell so we
+        know what each column means when the page renders --}}
+        <tr>
+            {{#each data.[0]}}
+            <th>
+                {{@key}}
+            </th>
+            {{/each}}
+            <th>delete</th>
+        </tr>
+    </thead>
+
+    {{!-- Body section --}}
+    <tbody>
+
+        {{!-- For each row, print the id, fname, lname, homeworld and age, in order --}}
+        {{#each data}}
+        <tr data-value={{this.id}}>
+            <td>{{this.id}}</td>
+            <td>{{this.username}}</td>
+            <td>{{this.password}}</td>
+            <td>{{this.email}}</td>
+            <td>{{this.first_name}}</td>
+            <td>{{this.last_name}}</td>
+            <td><button onclick="deletePerson({{this.id}})">Delete</button></td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<script src="./js/delete_user.js"></script>
+
+<!-- /views/index.hbs -->
+<p>To sign up, please enter your information below and click `Submit`!</p>
+<form id="add-user-form" method="POST" action="/add-user-form">
+    <label for="input-username">Username: </label>
+    <input type="text" name="input-username" id="input-username-ajax">
+    
+    <label for="input-password">Password: </label>
+    <input type="text" name="input-password" id="input-password-ajax">
+
+    <label for="input-email">Password: </label>
+    <input type="email" name="input-email" id="input-email-ajax">
+
+      <label for="input-first_name">Password: </label>
+    <input type="text" name="input-first_name" id="input-first_name-ajax">
+
+  <label for="input-last_name">Password: </label>
+    <input type="text" name="input-last_name" id="input-last_name-ajax">
+
+    <input type="submit">
+</form>
+
+
+<!-- /views/index.hbs -->
+
+
+
+{{!-- Embed our javascript to handle the DOM manipulation and AJAX request --}}
+<script src="./js/add_user.js"></script>
