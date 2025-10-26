@@ -1,13 +1,13 @@
-// Get the objects we need to modify
-let addPersonForm = document.getElementById('add-user-form-ajax');
+// Getting the form by its ID.
+let addUserForm = document.getElementById('add-user-form-ajax');
 
-// Modify the objects we need
-addPersonForm.addEventListener("submit", function (e) {
+// Adding an event listener which calls a function when the form is submitted.
+addUserForm.addEventListener("submit", function (error) {
     
-    // Prevent the form from submitting
-    e.preventDefault();
+    // Prevents the default behavior of form submission.
+    error.preventDefault();
 
-    // Get form fields we need to get data from
+    // Get form input tags by ID.
     let inputUserName = document.getElementById("input-username");
     let inputPassword = document.getElementById("input-password");
     let inputEmail= document.getElementById("input-email");
@@ -15,14 +15,14 @@ addPersonForm.addEventListener("submit", function (e) {
     let inputLastName = document.getElementById("input-last_name");
  
 
-    // Get the values from the form fields
+    // Get the values that the user entered into the form.
     let firstNameValue = inputFirstName.value;
     let lastNameValue = inputLastName.value;
     let usernameValue = inputUserName.value;
     let passwordValue = inputPassword.value;
     let emailValue = inputEmail.value;
 
-    // Put our data we want to send in a javascript object
+    // JavaScript object that holds the data the we send to the backend.
     let data = {
         username: usernameValue,
         password: passwordValue,
@@ -31,19 +31,19 @@ addPersonForm.addEventListener("submit", function (e) {
         last_name: lastNameValue
     }
     
-    // Setup our AJAX request
+    // Create a new XMLHttpRequest object
     var xhttp = new XMLHttpRequest();
     xhttp.open("POST", "/add-user-ajax", true);
     xhttp.setRequestHeader("Content-type", "application/json");
 
-    // Tell our AJAX request how to resolve
+    // If this is true then we have received a valid response.
     xhttp.onreadystatechange = () => {
         if (xhttp.readyState == 4 && xhttp.status == 200) {
 
-            // Add the new data to the table
-            addRowToTable(xhttp.response);
+            // Adds a new row to the table.
+            addRowToUserTable(xhttp.response);
 
-            // Clear the input fields for another transaction
+            // Clears the form's input fields
             inputFirstName.value = '';
             inputLastName.value = '';
             inputUserName.value = '';
@@ -51,31 +51,30 @@ addPersonForm.addEventListener("submit", function (e) {
             inputEmail.value = '';
         }
         else if (xhttp.readyState == 4 && xhttp.status != 200) {
-            console.log("There was an error with the input.")
+            console.log("An error was triggered because of the input.")
         }
     }
 
-    // Send the request and wait for the response
+    // Sends the request waits for the response object.
     xhttp.send(JSON.stringify(data));
 
 })
 
 
-// Creates a single row from an Object representing a single record from 
-// bsg_people
-addRowToTable = (data) => {
+// This function creates a new row based on a row in our database table and populates the table in our.hbs file with this row.
+addRowToUserTable = (data) => {
 
-    // Get a reference to the current table on the page and clear it out.
-    let currentTable = document.getElementById("user-table");
+    // Get current the table by its ID.
+    let Table = document.getElementById("user-table");
 
-    // Get the location where we should insert the new row (end of table)
-    let newRowIndex = currentTable.rows.length;
+    // Get the index of the row where we will enter a new row.
+    let lastRowIndex = Table.rows.length;
 
-    // Get a reference to the new row from the database query (last object)
+    // This holds reference to the new row from the database query.
     let parsedData = JSON.parse(data);
     let newRow = parsedData[parsedData.length - 1]
 
-    // Create a row and 4 cells
+    
     let row = document.createElement("TR");
     let idCell = document.createElement("TD");
     let firstNameCell = document.createElement("TD");
@@ -83,10 +82,9 @@ addRowToTable = (data) => {
     let userNameCell = document.createElement("TD");
     let emailCell = document.createElement("TD");
     let passwordCell = document.createElement("TD");
-
     let deleteCell = document.createElement("TD");
 
-    // Fill the cells with correct data
+    // Fills the cells in the new row with data
     idCell.innerText = newRow.id;
     firstNameCell.innerText = newRow.first_name;
     lastNameCell.innerText = newRow.last_name;
@@ -97,12 +95,11 @@ addRowToTable = (data) => {
     deleteCell = document.createElement("button");
     deleteCell.innerHTML = "Delete";
     deleteCell.onclick = function(){
-        deletePerson(newRow.id);
+        deleteUser(newRow.id);
     };
 
 
-
-    // Add the cells to the row 
+    // Append the cells to the new row.
     row.appendChild(idCell);
     row.appendChild(userNameCell);
     row.appendChild(passwordCell);
@@ -110,21 +107,12 @@ addRowToTable = (data) => {
     row.appendChild(firstNameCell);
     row.appendChild(lastNameCell);
     row.appendChild(deleteCell);
+
     
-    // Add a custom row attribute so the deleteRow function can find a newly added row
+    // This is sets a custom attribute so that the delete function can find this row for deletion.
     row.setAttribute('data-value', newRow.id);
 
-    // Add the row to the table
-    currentTable.appendChild(row);
+    // Adds the row to the table.
+    Table.appendChild(row);
 
-    // Start of new Step 8 code for adding new data to the dropdown menu for updating people
-    
-    // Find drop down menu, create a new option, fill data in the option (full name, id),
-    // then append option to drop down menu so newly created rows via ajax will be found in it without needing a refresh
-    let selectMenu = document.getElementById("mySelect");
-    let option = document.createElement("option");
-    option.text = newRow.first_name + ' ' +  newRow.last_name;
-    option.value = newRow.id;
-    selectMenu.add(option);
-    // End of new step 8 code.
 }

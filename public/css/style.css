@@ -168,14 +168,14 @@ header{display:flex;
 justify-content: space-between;
 align-items: center;
 background-color: white;
-padding-bottom: 10px;
-padding-top: 10px;
+padding-bottom: 15px;
+padding-top: 20px;
 
 
 }
 
 .greeting{
-    font-size: 23px;
+    font-size: 25px;
 }
 
 
@@ -200,3 +200,37 @@ padding-top: 10px;
     width:500px
 }
 
+
+
+
+table{
+
+    border-collapse: collapse; 
+    background-color: white;
+    margin-top: 10px;
+    width: 50%
+    
+  
+}
+
+
+
+
+table th{
+    font-size: 15px;
+    padding: 12px 12px;
+    text-align: left;
+    border: 1px solid black;
+    font-weight: bold;
+}
+
+
+
+
+table td{
+
+    font-size: 15px;
+    padding: 12px 12px;
+    text-align: left;
+    border: 1px solid black;
+}
