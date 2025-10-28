@@ -1,40 +1,47 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Sign Up Page</title>
+     <link rel="stylesheet" href="/css/style.css">  
 
+</head>
 
- <nav>
+     <header>
             <a href="/profiles">Profiles</a> 
-            <a href="/homepage">Homepage</a> 
-            <a href="/signup">sign up</a> 
-        </nav>
+            <a href="/homepage">Home</a> 
+            <a href="/signup">Sign Up</a> 
+            <a href ="/grocery_list">Grocery Lists</a>
+            <a href ="/dashboard">Dashboard</a>
+            <a href ="/food">Foods</a>
+            <a href ="/grocery_items">Grocery List Items</a>
+        </header>
+
+
+        <div class="dashboard-group ">
         <h1>Signup Page</h1>
-
-
-<!-- index.hbs -->
-
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
 
 
-{{!-- Create a table --}}
-<table id="user-table">
+<table id="user-table" class = "user_table">
 
-    {{!-- Header section --}}
+  
     <thead>
 
-        {{!-- For just the first row, we print each key of the row object as a header cell so we
-        know what each column means when the page renders --}}
+        {{!-- Used to populate the header cells so that we know what each column means. --}}
         <tr>
             {{#each data.[0]}}
             <th>
                 {{@key}}
             </th>
             {{/each}}
-            <th>delete</th>
+            <th>Delete</th>
         </tr>
     </thead>
 
-    {{!-- Body section --}}
+ 
     <tbody>
 
-        {{!-- For each row, print the id, fname, lname, homeworld and age, in order --}}
+        {{!-- This is used to populate each row with the correct values from our database. --}}
         {{#each data}}
         <tr data-value={{this.id}}>
             <td>{{this.id}}</td>
@@ -43,14 +50,14 @@
             <td>{{this.email}}</td>
             <td>{{this.first_name}}</td>
             <td>{{this.last_name}}</td>
-            <td><button onclick="deletePerson({{this.id}})">Delete</button></td>
+            <td><button onclick="deleteUser({{this.id}})">Delete</button></td>
         </tr>
         {{/each}}
     </tbody>
 </table>
 <script src="./js/delete_user.js"></script>
 
-<!-- /views/index.hbs -->
+
 <p>To sign up, please enter your information below and click `Submit`!</p>
 <form id="add-user-form" method="POST" action="/add-user-form">
     <label for="input-username">Username: </label>
@@ -59,22 +66,20 @@
     <label for="input-password">Password: </label>
     <input type="text" name="input-password" id="input-password-ajax">
 
-    <label for="input-email">Password: </label>
+    <label for="input-email">Email: </label>
     <input type="email" name="input-email" id="input-email-ajax">
 
-      <label for="input-first_name">Password: </label>
+      <label for="input-first_name">First Name: </label>
     <input type="text" name="input-first_name" id="input-first_name-ajax">
 
-  <label for="input-last_name">Password: </label>
+  <label for="input-last_name">Last Name: </label>
     <input type="text" name="input-last_name" id="input-last_name-ajax">
 
     <input type="submit">
 </form>
 
 
-<!-- /views/index.hbs -->
-
-
-
-{{!-- Embed our javascript to handle the DOM manipulation and AJAX request --}}
+{{!-- This is used to handle DOM manipulation and AJAX request --}}
 <script src="./js/add_user.js"></script>
+
+</div>
