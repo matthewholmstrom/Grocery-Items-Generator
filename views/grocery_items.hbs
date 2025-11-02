@@ -1,0 +1,162 @@
+   
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Grocery List Items</title>
+     <link rel="stylesheet" href="/css/style.css">
+</head>
+
+
+    <header>
+            <a href="/profiles">Profiles</a> 
+            <a href="/homepage">Home</a> 
+            <a href="/signup">Sign Up</a> 
+            <a href ="/grocery_list">Grocery Lists</a>
+            <a href ="/dashboard">Dashboard</a>
+             <a href ="/food">Foods</a>
+             <a href ="/grocery_items">Grocery List Items</a>
+        </header>
+
+
+ <div class = "dashboard-group">
+        <h1>Manage Grocery List Items</h1>
+
+
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+
+
+<table id="items-table">
+
+   
+    <thead>
+
+        {{!-- Used to populate the header cells so that we know what each column means. --}}
+        <tr>
+            {{#each data.[0]}}
+            <th>
+                {{@key}}
+            </th>
+            {{/each}}
+            <th>Delete</th>
+        </tr>
+    </thead>
+
+    
+    <tbody>
+
+        {{!-- This is used to populate each row with the correct values from our database. --}}
+        {{#each data}}
+        <tr data-value={{this.id}}>
+            <td>{{this.id}}</td>
+            <td>{{this.item_name}}</td>
+            <td>{{this.quantity}}</td>
+            <td>{{this.is_checked}}</td>
+            <td>{{this.grocery_lists_id}}</td>
+            <td>{{this.foods_id}}</td>
+            <td><button onclick="deleteItem({{this.id}})">Delete</button></td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<script src="./js/delete_grocery_items.js"></script>
+
+
+<h2>Adding Data using an HTML form</h2>
+<p>To add a new item, please enter its information below and click `Submit`!</p>
+<form id="add-items-form" method="POST" action="/add-items-form">
+    <label for="input-item_name">Item Name: </label>
+    <input type="text" name="input-item_name" id="input-item_name-ajax">
+    
+    <label for="input-quantity">Quantity: </label>
+    <input type="number" name="input-quantity" id="input-quantity-ajax">
+
+    <label for="input-is_checked">Is Checked: </label>
+    <input type="checkbox" id="input-is_checked-ajax" name="input-is_checked" value="true">
+
+    <label for="input-grocery_lists_id">Grocery Lists ID: </label>
+    <input type="number" name="input-grocery_lists_id" id="input-grocery_lists_id-ajax">
+
+    <label for="input-foods_id">Foods ID: </label>
+    <input type="number" name="input-foods_id" id="input-foods_id-ajax">
+  
+
+    <input type="submit">
+</form>
+
+<script src="./js/add_grocery_items.js"></script>
+
+
+
+
+<h2>Adding Data with AJAX</h2>
+<p>To add a new item, please enter its information below and click 'Submit'!</p>
+<form id="add-items-form-ajax">
+   
+
+    <label for="input-item_name">Item Name: </label>
+    <input type="text" name="input-item_name" id="input-item_name">
+
+    <label for="input-quantity">Quantity: </label>
+    <input type="number" name="input-quantity" id="input-quantity">
+
+    <label for="input-is_checked">Is Checked: </label>
+    <input type="checkbox" id="input-is_checked" name="input-is_checked" value="true">
+
+    <label for="input-grocery_lists_id">Grocery Lists ID: </label>
+    <input type="number" name="input-grocery_lists_id" id="input-grocery_lists_id">
+
+    <label for="input-foods_id">Foods ID: </label>
+    <input type="number" name="input-foods_id" id="input-foods_id">
+    
+    <input type="submit">
+</form>
+
+
+
+
+
+<h2>Search Using an HTML Form</h2>
+<p>Search by item name using the field below. Partial item names are OK too!</p>
+<form id="search-items-html" method='GET' action='/grocery_items'>
+    <label for="input-item_name">Search by Items Name: </label>
+    <input type="text" name="input-item_name" id="input-item_name-html-search">
+    
+    <input type="submit">
+    <a href='/grocery_items'><button>Reset</button></a>
+</form>
+
+<h2>Updating A Item's Form</h2>
+<p>To update a specific grocery list item select the item ID from the drop-down menu on the left and the desired input on the right</p>
+<form id="update-items-form-ajax">
+
+    <label for="input-items_Id">Grocery Items ID: </label>
+    <select name="input-items_Id" id="mySelect">
+        <option value="test">Select a grocery item's id:</option>
+        {{#each data}}
+        <option value="{{this.id}}">{{this.id}}</option>
+        {{/each}}
+    </select>
+
+    <label for="input-item_name">Item Name: </label>
+    <input type="text" name="input-item_name" id="input-item_name">
+
+    <label for="input-quantity">Quantity: </label>
+    <input type="number" name="input-quantity" id="input-quantity">
+
+    <label for="input-is_checked">Is Checked: </label>
+    <input type="checkbox" id="input-is_checked" name="input-is_checked" value="true">
+
+    <label for="input-grocery_lists_id">Grocery Lists ID: </label>
+    <input type="number" name="input-grocery_lists_id" id="input-grocery_lists_id">
+
+    <label for="input-foods_id">Foods ID: </label>
+    <input type="number" name="input-foods_id" id="input-foods_id">
+      
+
+   
+    <input type="submit">
+
+</form>
+
+<script src="./js/update_grocery_items.js"></script>
+ </div>
