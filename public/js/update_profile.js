@@ -8,26 +8,29 @@ updateProfileForm.addEventListener("submit", function (error) {
     error.preventDefault();
 
     
-    let inputUsersId = document.getElementById("mySelect");
+    let inputProfileId = document.getElementById("mySelect");
     let inputDietType = document.getElementById("input-diet_type-update");
     let inputAllergies = document.getElementById("input-allergies-update");
     let inputGoal = document.getElementById("input-goal-update");
+    let inputUsersId = document.getElementById("input-users_id-update");
    
 
     // Get the values from the form fields
-    let UsersIdValue = inputUsersId.value;
+    let ProfileIdValue = inputProfileId.value;
     let DietTypeVaule = inputDietType.value;
-    let allergiesValue = inputAllergies.value
-    let goalValue = inputGoal.value
+    let AllergiesValue = inputAllergies.value;
+    let GoalValue = inputGoal.value;
+    let UsersIdValue = inputUsersId.value;
 
 
 
     //JavaScript object that holds the data the we send to the backend.
     let data = {
         diet_type: DietTypeVaule,
-        allergies: allergiesValue,
-        goal: goalValue,
-        users_id: UsersIdValue
+        allergies: AllergiesValue,
+        goal: GoalValue,
+        users_id: UsersIdValue,
+        id: ProfileIdValue
     }
     
     
@@ -40,7 +43,7 @@ updateProfileForm.addEventListener("submit", function (error) {
         if (xhttp.readyState == 4 && xhttp.status == 200) {
 
             
-            updateRow(xhttp.response, UsersIdValue);
+            updateRow(xhttp.response, ProfileIdValue);
 
         }
         else if (xhttp.readyState == 4 && xhttp.status != 200) {
@@ -60,18 +63,28 @@ function updateRow(data, profileID){
     let table = document.getElementById("profile-table");
 
     for (let i = 0, row; row = table.rows[i]; i++) {
-       //iterate through rows
-       //rows would be accessed using the "row" variable assigned in the for loop
+       
        if (table.rows[i].getAttribute("data-value") == profileID) {
 
-            // Get the location of the row where we found the matching profile id.
-            let updateRowIndex = table.getElementsByTagName("tr")[i];
+            //Getting row cells that correspond to our database columns.
+            let dietTypeCell = row.cells[0]; 
+            let allergiesCell = row.cells[1];
+            let goalCell = row.cells[2]; 
+            let usersIdCell = row.cells[3]; 
 
-            // Get td of user id
-            let td = updateRowIndex.getElementsByTagName("td")[3];
-
-            // Reassign user id to our value we updated to
-            td.innerHTML = parsedData[0].id; 
+            //Filling the cells with the correct data.
+            dietTypeCell.innerHTML = parsedData.diet_type;
+            allergiesCell.innerHTML = parsedData.allergies;
+            goalCell.innerHTML = parsedData.goal;
+            usersIdCell.innerHTML = parsedData.users_id;
        }
     }
 }
+
+
+
+
+
+
+
+
