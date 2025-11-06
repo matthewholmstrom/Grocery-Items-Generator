@@ -1,6 +1,7 @@
 /* 
     SETUP 
 */
+require('dotenv').config();
 const express = require('express');
 const app = express();
 PORT = 9124;
@@ -268,6 +269,13 @@ app.get('/ai-suggestions/:userId', (req, res) => {
         });
     });
 });
+
+app.get('/ai/health', (_req, res) => {
+    res.json({ ok: true, service: 'ai', version: '0.1.0' });
+  });
+  
+const externalRouter = require('./src/routes/external');
+app.use('/ext', externalRouter);
 
 /*
     LISTENER
