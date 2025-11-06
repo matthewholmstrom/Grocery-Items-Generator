@@ -1,0 +1,58 @@
+const Profile = require('../models/profileModel');
+
+exports.createProfile = async (req, res) => {
+  try {
+    await Profile.createProfile(req.body);
+    res.status(201).send('Profile created successfully!');
+  } catch (err) {
+    res.status(500).send(`Error creating profile: ${err.message}`);
+  }
+};
+
+exports.getAllProfiles = async (req, res) => {
+  try {
+    const [rows] = await Profile.getAllProfiles();
+    res.json(rows);
+  } catch (err) {
+    res.status(500).send(`Error fetching profiles: ${err.message}`);
+  }
+};
+
+exports.getProfileById = async (req, res) => {
+  try {
+    const [rows] = await Profile.getProfileById(req.params.id);
+    if (rows.length === 0) return res.status(404).send('Profile not found');
+    res.json(rows[0]);
+  } catch (err) {
+    res.status(500).send(`Error fetching profile: ${err.message}`);
+  }
+};
+
+exports.getProfileByUserId = async (req, res) => {
+  try {
+    const [rows] = await Profile.getProfileByUserId(req.params.user_id);
+    if (rows.length === 0) return res.status(404).send('Profile not found for this user');
+    res.json(rows[0]);
+  } catch (err) {
+    res.status(500).send(`Error fetching profile by user: ${err.message}`);
+  }
+};
+
+exports.updateProfile = async (req, res) => {
+  try {
+    await Profile.updateProfile(req.params.id, req.body);
+    res.send('Profile updated successfully!');
+  } catch (err) {
+    res.status(500).send(`Error updating profile: ${err.message}`);
+  }
+};
+
+// DELETE
+exports.deleteProfile = async (req, res) => {
+  try {
+    await Profile.deleteProfile(req.params.id);
+    res.send('Profile deleted successfully!');
+  } catch (err) {
+    res.status(500).send(`Error deleting profile: ${err.message}`);
+  }
+};

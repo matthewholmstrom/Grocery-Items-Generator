@@ -8,6 +8,10 @@ PORT = 9124;
 const db = require('./database/db-connector')
 app.use(express.json());
 
+// Middleware
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 /* 
     ROUTES
 */
@@ -42,57 +46,16 @@ app.get('/test-db', (req, res) => {
     });
 });
 
-// Home Page
-app.get('/', (req, res) => {
-    res.send('<h1>Welcome to Foodable</h1><p>This is the home page.</p>');
-});
+const userRoutes = require('./routes/userRoutes');
+const profileRoutes = require('./routes/profileRoutes');
+const groceryListRoutes = require('./routes/groceryListRoutes');
+const groceryListItemRoutes = require('./routes/groceryListItemRoutes');
 
-// Login Page
-app.get('/login', (req, res) => {
-    res.send('<h1>Login Page</h1>');
-});
+app.use('/', userRoutes);
+app.use('/api/profiles', profileRoutes);
+app.use('/api/grocery-lists', groceryListRoutes);
+app.use('/api/grocery-list-items', groceryListItemRoutes);
 
-// Handle login form submission
-app.post('/login', (req, res) => {
-    res.send('Logging in user...');
-});
-
-// Sign Up Page
-app.get('/signup', (req, res) => {
-    res.send('<h1>Sign Up Page</h1>');
-});
-
-// Handle signup form submission
-app.post('/signup', (req, res) => {
-    res.send('Creating new user...');
-});
-
-// Profile Setup Page
-app.get('/profile', (req, res) => {
-    res.send('<h1>Profile Setup</h1>');
-});
-
-// Handle profile form submission
-app.post('/profile', (req, res) => {
-    res.send('Saving user profile...');
-});
-
-// Dashboard (list of grocery lists)
-app.get('/dashboard', (req, res) => {
-    res.send('<h1>Dashboard</h1><p>Here you’ll see all your grocery lists.</p>');
-});
-
-// Single Grocery List Page
-app.get('/grocery-lists/:id', (req, res) => {
-    const listId = req.params.id;
-    res.send(`<h1>Grocery List ${listId}</h1>`);
-});
-
-// Add item to grocery list
-app.post('/grocery-lists/:id/add-item', (req, res) => {
-    const listId = req.params.id;
-    res.send(`Adding item to grocery list ${listId}`);
-});
 
 // mock AI logic
 function generateSuggestionsFromProfile({ diet_type, goal, allergies }) {
