@@ -269,6 +269,11 @@ app.get('/ai-suggestions/:userId', (req, res) => {
     });
 });
 
+app.get('/ai/health', (_req, res) => {
+    res.json({ ok: true, service: 'ai', version: '0.1.0' });
+  });
+  
+
 /*
     LISTENER
 */
