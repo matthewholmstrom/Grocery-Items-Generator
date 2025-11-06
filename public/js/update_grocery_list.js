@@ -55,26 +55,26 @@ updateListForm.addEventListener("submit", function (error) {
 
 })
 
-
-function updateRow(data, listID){
+function updateRow(data, listID) {
     let parsedData = JSON.parse(data);
-    console.log(parsedData);
-
     let table = document.getElementById("grocery-table");
 
-    for (let i = 0, row; row = table.rows[i]; i++) {
     
-        //iterate through rows
-       //rows would be accessed using the "row" variable assigned in the for loop
-       if (table.rows[i].getAttribute("data-value") == listID) {
+    for (let i = 0, row; row = table.rows[i]; i++) {
+       
+        if (row.getAttribute("data-value") == listID) {
 
+           
+            //Getting row cells that correspond to our database columns.
+            let titleCell = row.cells[1]; 
+            let usersIdCell = row.cells[2]; 
+
+
+            //Filling the cells with the correct data.
+            titleCell.innerHTML = parsedData.title;
+            usersIdCell.innerHTML = parsedData.users_id;
             
-            // Get the location of the row where we found the matching list id.
-            let updateRowIndex = table.getElementsByTagName("tr")[i];
-
-            let td = updateRowIndex.getElementsByTagName("td")[2];
-
-            td.innerHTML = parsedData[0].id; 
-       }
+           
+        }
     }
 }
