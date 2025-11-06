@@ -46,10 +46,15 @@ app.get('/test-db', (req, res) => {
 });
 
 const userRoutes = require('./routes/userRoutes');
-const groceryRoutes = require('./routes/groceryRoutes');
+const profileRoutes = require('./routes/profileRoutes');
+const groceryListRoutes = require('./routes/groceryListRoutes');
+const groceryListItemRoutes = require('./routes/groceryListItemRoutes');
 
 app.use('/', userRoutes);
-app.use('/grocery-lists', groceryRoutes);
+app.use('/api/profiles', profileRoutes);
+app.use('/api/grocery-lists', groceryListRoutes);
+app.use('/api/grocery-list-items', groceryListItemRoutes);
+
 
 // mock AI logic
 function generateSuggestionsFromProfile({ diet_type, goal, allergies }) {

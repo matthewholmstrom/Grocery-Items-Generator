@@ -25,4 +25,10 @@ router.get('/profile', userController.showProfile);
 // Handle profile form submission
 router.post('/profile', userController.saveProfile);
 
+router.get('/api/users', userController.getAllUsers);
+router.get('/api/users/:id', userController.getUserById);
+router.post('/api/users', userController.handleSignup); 
+router.put('/api/users/:id', userController.updateUser);
+router.delete('/api/users/:id', userController.deleteUser);
+
 module.exports = router;
