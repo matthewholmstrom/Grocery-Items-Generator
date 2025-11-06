@@ -68,45 +68,20 @@
 <form id="add-profile-form" method="POST" action="/add-profile-form">
     
     <label for="input-diet_type">Diet Type: </label>
-    <input type="text" name="input-diet_type" id="input-diet_type-ajax">
+    <input type="text" name="input-diet_type" id="input-diet_type-ajax" placeholder="Enter Your Diet Type">
     
     <label for="input-allergies">Allergies: </label>
-    <input type="text" name="input-allergies" id="input-allergies-ajax">
+    <input type="text" name="input-allergies" id="input-allergies-ajax" placeholder="Enter Your Allergens">
 
      <label for="input-goal">Goal: </label>
-    <input type="text" name="input-goal" id="input-goal-ajax">
+    <input type="text" name="input-goal" id="input-goal-ajax" placeholder="Enter Your Goal">
       
     <label for="input-users_id">Users ID: </label>
-    <input type="text" name="input-users_id" id="input-users_id-ajax">
+    <input type="text" name="input-users_id" id="input-users_id-ajax" placeholder="Enter Your User ID">
       
     
-
     <input type="submit">
 </form>
-
-
-
-<h2>Adding Data with AJAX</h2>
-<p>To add a new profile, please enter the information below and click 'Submit'!</p>
-<form id="add-profile-form-ajax">
-    <label for="input-diet_type">Diet Type: </label>
-    <input type="text" name="input-diet_type" id="input-diet_type">
-    
-    <label for="input-allergies">Last Name: </label>
-    <input type="text" name="input-allergies" id="input-allergies">
-
-    
-    <label for="input-goal">Last Name: </label>
-    <input type="text" name="input-goal" id="input-goal">
-
-
-    <label for="input-users_id">User ID: </label>
-     <input type="number" name="input-users_id" id="input-users_id">
-   
-
-    <input type="submit">
-</form>
-
 
 {{!-- This is used to handle DOM manipulation and AJAX request --}}
 <script src="./js/add_profile.js"></script>
@@ -121,26 +96,31 @@
     <a href='/profiles'><button>Reset</button></a>
 </form>
 
+
 <h2>Updating A User's Profile Form</h2>
 <p>To update a specific user's profile select their user ID from the drop-down menu on the left and enter their new profile information.</p>
 <form id="update-profile-form-ajax">
 
-    <label for="input-fullname">User's ID </label>
+    <label for="input-fullname">Profiles's ID </label>
     <select name="input-fullname" id="mySelect">
-        <option value="test">Select a User's ID</option>
+        <option value="test">Select a Profile's ID</option>
         {{#each data}}
         <option value="{{this.id}}">{{this.id}}</option>
         {{/each}}
     </select>
 
     <label for="input-diet_type">Diet Type: </label>
-    <input type="text" name="input-diet_type" id="input-diet_type-update">
+    <input type="text" name="input-diet_type" id="input-diet_type-update" placeholder="Enter Your Diet Type">
     
     <label for="input-allergies">Allergies: </label>
-    <input type="text" name="input-allergies" id="input-allergies-update">
+    <input type="text" name="input-allergies" id="input-allergies-update" placeholder="Enter Your Allergens">
 
     <label for="input-goal">Goal: </label>
-    <input type="text" name="input-goal" id="input-goal-update">
+    <input type="text" name="input-goal" id="input-goal-update" placeholder="Enter Your Goal">
+
+    <label for="input-users_id">Users ID: </label>
+    <input type="text" name="input-users_id" id="input-users_id-update" placeholder="Enter Your User ID">
+    
     <input type="submit">
 
 
