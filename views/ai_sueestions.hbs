@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Suggestions From AI </title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+     <header>
+            <a href="/profiles">Profiles</a> 
+            <a href="/homepage">Home</a> 
+            <a href="/signup">Sign Up</a> 
+            <a href ="/grocery_list">Grocery Lists</a>
+            <a href ="/dashboard">Dashboard</a>
+            <a href ="/food">Foods</a>
+            <a href ="/grocery_items">Grocery List Items</a>
+        </header>
+
+<body>
+
+
+     <section class="dashboard-group">
+
+
+    {{!-- Allows the user to search for AI suggestions based on a user ID --}}
+      <section class="dashboard-item">
+            <h1>AI Suggestions For User</h1>
+
+            <label for="user_id_input">Enter User ID:</label>
+            <input type="text" id="user_id_input" placeholder="Enter A User ID">
+            <button id="suggestions_button">Get Suggestions</button>
+
+        </section>
+
+        <section id="profile_information" class="dashboard-item">
+            
+             {{!-- Displays the user's profile information --}}
+            <h2>Profile Information</h2>
+            <p>Diet Type: <span id="diet_type"></span></p>
+            <p>Allergies: <span id="allergies"></span></p>
+            <p>Goal: <span id="goal"></span></p>
+            
+        </section>
+
+           {{!-- Displays the AI suggested meals --}}
+        <section id="ai_suggestions" class="dashboard-item">
+            <h2>Suggested Meals</h2>
+            <div id="base_meals"></div>
+        </section>
+
+    </section>
+
+    <script src="/js/ai_suggestions.js"></script>
+</body>
+</html>
