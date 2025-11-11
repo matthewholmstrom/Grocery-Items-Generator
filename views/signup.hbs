@@ -58,6 +58,7 @@
 <script src="./js/delete_user.js"></script>
 
 
+
 <p>To sign up, please enter your information below and click `Submit`!</p>
 <form id="add-user-form" method="POST" action="/add-user-form">
     <label for="input-username">Username: </label>
@@ -81,5 +82,51 @@
 
 {{!-- This is used to handle DOM manipulation and AJAX request --}}
 <script src="./js/add_user.js"></script>
+
+
+<p>Search by  username using the field below. Partial usernames are OK too!</p>
+<form id="search-username-html" method='GET' action='/signup'>
+    <label for="input-username">Search by Username: </label>
+    <input type="text" name="username" id="input-username-html-search">
+    
+    <input type="submit">
+    <a href='/signup'><button>Reset</button></a>
+</form>
+
+
+
+<h2>Updating A User's Information</h2>
+<p>To update a specific user's information select their user ID from the drop-down menu on the left and enter their information on the right.</p>
+<form id="update-user-form-ajax">
+
+    <label for="input-users_id">User ID: </label>
+    <select name="input-users_id" id="mySelect">
+        <option value="test">Select a User ID</option>
+        {{#each data}}
+        <option value="{{this.id}}">{{this.id}}</option>
+        {{/each}}
+    </select>
+
+    <label for="input-username">Username: </label>
+    <input type="text" name="input-username" id="input-username-update" placeholder="Enter Your Username">
+    
+    <label for="input-password">Password: </label>
+    <input type="text" name="input-password" id="input-password-update" placeholder="Enter Your Password">
+
+    <label for="input-email">Email: </label>
+    <input type="email" name="input-email" id="input-email-update" placeholder="Enter Your Email">
+
+    <label for="input-first_name">First Name: </label>
+    <input type="text" name="input-first_name" id="input-first_name-update" placeholder="Enter Your First Name">
+
+    <label for="input-last_name">Last Name: </label>
+    <input type="text" name="input-last_name" id="input-last_name-update" placeholder="Enter Your Last Name">
+    
+    
+    <input type="submit">
+
+</form>
+
+<script src="./js/update_user.js"></script>
 
 </div>

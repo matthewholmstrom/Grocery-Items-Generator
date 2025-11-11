@@ -12,6 +12,17 @@ app.use(express.json());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+
+// Handlebars
+const { engine } = require('express-handlebars');
+var exphbs = require('express-handlebars');     // Import express-handlebars
+app.engine('.hbs', engine({extname: ".hbs"}));
+app.set('view engine', '.hbs');
+
+// Static Files
+app.use(express.static('public'));
+
+
 /* 
     ROUTES
 */
