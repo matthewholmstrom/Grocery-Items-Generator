@@ -24,7 +24,7 @@ exports.getUserById = async (id) => {
 
 // Edit a user
 exports.updateUser = async (id, updatedData) => {
-  const { username, email, first_name, last_name } = updatedData;
+  const { username, password, email, first_name, last_name } = updatedData;
   const query = `
     UPDATE users
     SET username = ?, password = ?, email = ?, first_name = ?, last_name = ?

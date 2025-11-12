@@ -11,6 +11,17 @@ exports.showList = (req, res) => {
     res.send(`<h1>Grocery List ${listId}</h1>`);
   };
 
+
+// Render Grocery Lists
+exports.renderAllGroceryLists = async (req, res) => {
+  try {
+    const [rows] = await GroceryList.getAllGroceryLists();
+    res.render('grocery_list', { data: rows });
+  } catch (err) {
+    res.status(500).send(`Error fetching grocery lists: ${err.message}`);
+  }
+};
+
 // Add item to grocery list
 exports.addItem = (req, res) => {
     const listId = req.params.id;

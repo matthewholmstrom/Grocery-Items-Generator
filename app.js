@@ -262,6 +262,10 @@ app.get('/ai-suggestions-view/:userId', (req, res) => {
   res.render('ai_suggestions', { userId });
 });
 
+app.get('/homepage', (req, res) => {
+  res.render('index');
+});
+
 
 /*
     LISTENER
