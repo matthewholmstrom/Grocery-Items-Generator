@@ -10,7 +10,7 @@ function deleteProfile(profileID) {
     
 
     var xhttp = new XMLHttpRequest();
-    xhttp.open("DELETE", "/delete-profile-ajax", true);
+    xhttp.open("DELETE", `/api/profiles/${profileID}`, true);
     xhttp.setRequestHeader("Content-type", "application/json");
 
     

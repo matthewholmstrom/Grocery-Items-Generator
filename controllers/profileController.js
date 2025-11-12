@@ -2,10 +2,25 @@ const Profile = require('../models/profileModel');
 
 exports.createProfile = async (req, res) => {
   try {
-    const newProfile = await Profile.createProfile(req.body);
+    const { diet_type, allergies, goal, users_id } = req.body;
+
+    // Validate minimal required fields
+    if (!diet_type || !users_id) {
+      return res.status(400).json({ error: "diet_type and users_id required" });
+    }
+
+    // Insert profile
+    const [result] = await Profile.createProfile({ diet_type, allergies, goal, users_id });
+
+    // Fetch newly created row
+    const [rows] = await Profile.getProfileById(result.insertId);
+    const newProfile = rows[0];
+
+    // Return clean JSON
     res.status(201).json(newProfile);
   } catch (err) {
-    res.status(500).send(`Error creating profile: ${err.message}`);
+    console.error("Error creating profile:", err);
+    res.status(500).json({ error: `Error creating profile: ${err.message}` });
   }
 };
 

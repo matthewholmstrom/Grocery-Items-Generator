@@ -66,7 +66,7 @@ addRowToProfilesTable = (data) => {
     let Table = document.getElementById("profile-table");
 
     // Get the index where we should insert the new row.
-    let newRowIndex = currentTable.rows.length;
+    let newRowIndex = Table.rows.length;
 
     
     // This holds reference to the new row from the database query.
