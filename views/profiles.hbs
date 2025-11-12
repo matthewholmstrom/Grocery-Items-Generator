@@ -63,25 +63,24 @@
 <script src="./js/delete_profile.js"></script>
 
 
-<h2>Adding Data using an HTML form</h2>
-<p>To add a new profile, please enter the information below and click `Submit`!</p>
-<form id="add-profile-form" method="POST" action="/add-profile-form">
-    
-    <label for="input-diet_type">Diet Type: </label>
-    <input type="text" name="input-diet_type" id="input-diet_type-ajax" placeholder="Enter Your Diet Type">
-    
-    <label for="input-allergies">Allergies: </label>
-    <input type="text" name="input-allergies" id="input-allergies-ajax" placeholder="Enter Your Allergens">
+<h2>Add a New Profile</h2>
 
-     <label for="input-goal">Goal: </label>
-    <input type="text" name="input-goal" id="input-goal-ajax" placeholder="Enter Your Goal">
-      
-    <label for="input-users_id">Users ID: </label>
-    <input type="text" name="input-users_id" id="input-users_id-ajax" placeholder="Enter Your User ID">
-      
-    
-    <input type="submit">
+<form id="add-profile-form">
+  <label for="input-diet_type-ajax">Diet Type:</label>
+  <input type="text" id="input-diet_type-ajax" placeholder="Enter Your Diet Type">
+
+  <label for="input-allergies-ajax">Allergies:</label>
+  <input type="text" id="input-allergies-ajax" placeholder="Enter Your Allergies">
+
+  <label for="input-goal-ajax">Goal:</label>
+  <input type="text" id="input-goal-ajax" placeholder="Enter Your Goal">
+
+  <label for="input-users_id-ajax">User ID:</label>
+  <input type="text" id="input-users_id-ajax" placeholder="Enter Your User ID">
+
+  <input type="submit" value="Add Profile">
 </form>
+
 
 {{!-- This is used to handle DOM manipulation and AJAX request --}}
 <script src="./js/add_profile.js"></script>

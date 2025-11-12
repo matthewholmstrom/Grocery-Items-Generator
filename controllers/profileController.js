@@ -2,8 +2,8 @@ const Profile = require('../models/profileModel');
 
 exports.createProfile = async (req, res) => {
   try {
-    await Profile.createProfile(req.body);
-    res.status(201).send('Profile created successfully!');
+    const newProfile = await Profile.createProfile(req.body);
+    res.status(201).json(newProfile);
   } catch (err) {
     res.status(500).send(`Error creating profile: ${err.message}`);
   }
@@ -12,7 +12,7 @@ exports.createProfile = async (req, res) => {
 exports.getAllProfiles = async (req, res) => {
   try {
     const [rows] = await Profile.getAllProfiles();
-    res.json(rows);
+    res.render('profiles', { data: rows });
   } catch (err) {
     res.status(500).send(`Error fetching profiles: ${err.message}`);
   }
@@ -41,9 +41,10 @@ exports.getProfileByUserId = async (req, res) => {
 exports.updateProfile = async (req, res) => {
   try {
     await Profile.updateProfile(req.params.id, req.body);
-    res.send('Profile updated successfully!');
+    const [rows] = await Profile.getProfileById(req.params.id);
+    res.status(200).json(rows[0]);
   } catch (err) {
-    res.status(500).send(`Error updating profile: ${err.message}`);
+    res.status(500).json({ error: `Error updating profile: ${err.message}` });
   }
 };
 

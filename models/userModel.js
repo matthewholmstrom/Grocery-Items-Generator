@@ -27,10 +27,10 @@ exports.updateUser = async (id, updatedData) => {
   const { username, email, first_name, last_name } = updatedData;
   const query = `
     UPDATE users
-    SET username = ?, email = ?, first_name = ?, last_name = ?
+    SET username = ?, password = ?, email = ?, first_name = ?, last_name = ?
     WHERE id = ?
   `;
-  return db.promise().query(query, [username, email, first_name, last_name, id]);
+  return db.promise().query(query, [username, password, email, first_name, last_name, id]);
 };
 
 // Remove a user

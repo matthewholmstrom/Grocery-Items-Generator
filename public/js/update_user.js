@@ -3,7 +3,7 @@
 let updateUserForm = document.getElementById('update-user-form-ajax');
 
 // Modify the objects we need
-updateFUserorm.addEventListener("submit", function (error) {
+updateUserForm.addEventListener("submit", function (error) {
    
     // Prevent the form from submitting
     error.preventDefault();
@@ -19,7 +19,7 @@ updateFUserorm.addEventListener("submit", function (error) {
 
     // Get the values from the form fields
     let UserIdValue = inputUserId.value;
-    let UsernameVaule = inputUsername.value;
+    let UsernameValue = inputUsername.value;
     let PasswordValue = inputPassword.value;
     let EmailValue = inputEmail.value;
     let FirstNameValue = inputFirstName.value;
@@ -30,7 +30,7 @@ updateFUserorm.addEventListener("submit", function (error) {
     let data = {
 
         id: UserIdValue,
-        username: UsernameVaule,
+        username: UsernameValue,
         password: PasswordValue,
         email: EmailValue,
         first_name: FirstNameValue,
@@ -40,7 +40,7 @@ updateFUserorm.addEventListener("submit", function (error) {
     
    
     var xhttp = new XMLHttpRequest();
-    xhttp.open("PUT", "/put-user-ajax", true);
+    xhttp.open("PUT", `/api/users/${UserIdValue}`, true);
     xhttp.setRequestHeader("Content-type", "application/json");
 
   

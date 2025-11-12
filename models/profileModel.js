@@ -1,4 +1,4 @@
-const db = require('../database/db-connector');
+const db = require('../database/db-connector').pool;
 
 exports.createProfile = async (profileData) => {
   const { diet_type, allergies, goal, users_id } = profileData;

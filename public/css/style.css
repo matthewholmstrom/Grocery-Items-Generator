@@ -234,3 +234,86 @@ table td{
     text-align: left;
     border: 1px solid black;
 }
+
+
+.dashboard_body {
+    margin: 0;
+    background-color: lightblue 
+}
+
+
+.dashboard_header {
+    width: 100%;
+    position: fixed;
+    background-color: white;
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center;
+    padding: 15px 10px;
+    z-index: 1000; 
+}
+
+
+.dashboard_header a {
+    text-decoration: none;
+    color: black;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: bold;
+   
+}
+
+.dashboard_header a:hover {
+    background-color: lightgrey
+}
+
+
+.dashboard-group-main {
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    min-height: 100vh; 
+    padding: 35px 40px; 
+    gap: 35px; 
+    
+    
+}
+
+
+.dashboard-item-main {
+    background-color: white;
+    border-radius: 12px;
+    padding: 35px;
+    text-align: center;
+    width: 600px; 
+}
+
+
+.greeting-main {
+    font-size: 30px;
+}
+
+
+.dashboard-item-main h2 {
+    margin-top: 14px;
+    font-size: 22px;
+}
+
+
+.dashboard-item-main p {
+    margin-bottom: 25px
+}
+
+
+.dashboard-item-main a {
+    background-color: cornflowerblue;
+    text-decoration: none;
+    color: white;
+    padding: 13px 24px;
+    border-radius: 10px;
+}
+
+.dashboard-item-main a:hover {
+    background-color: #004687
+}

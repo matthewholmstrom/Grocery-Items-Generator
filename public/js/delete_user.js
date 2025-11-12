@@ -10,7 +10,7 @@ function deleteUser(userID) {
     
     // Create a new request object
     var xhttp = new XMLHttpRequest();
-    xhttp.open("DELETE", "/delete-user-ajax", true);
+    xhttp.open("DELETE", `/api/users/${userID}`, true);
     xhttp.setRequestHeader("Content-type", "application/json");
 
 
