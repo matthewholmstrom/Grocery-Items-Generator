@@ -2,17 +2,32 @@ const Profile = require('../models/profileModel');
 
 exports.createProfile = async (req, res) => {
   try {
-    await Profile.createProfile(req.body);
-    res.status(201).send('Profile created successfully!');
+    const { diet_type, allergies, goal, users_id } = req.body;
+
+    // Validate minimal required fields
+    if (!diet_type || !users_id) {
+      return res.status(400).json({ error: "diet_type and users_id required" });
+    }
+
+    // Insert profile
+    const [result] = await Profile.createProfile({ diet_type, allergies, goal, users_id });
+
+    // Fetch newly created row
+    const [rows] = await Profile.getProfileById(result.insertId);
+    const newProfile = rows[0];
+
+    // Return clean JSON
+    res.status(201).json(newProfile);
   } catch (err) {
-    res.status(500).send(`Error creating profile: ${err.message}`);
+    console.error("Error creating profile:", err);
+    res.status(500).json({ error: `Error creating profile: ${err.message}` });
   }
 };
 
 exports.getAllProfiles = async (req, res) => {
   try {
     const [rows] = await Profile.getAllProfiles();
-    res.json(rows);
+    res.render('profiles', { data: rows });
   } catch (err) {
     res.status(500).send(`Error fetching profiles: ${err.message}`);
   }
@@ -41,9 +56,10 @@ exports.getProfileByUserId = async (req, res) => {
 exports.updateProfile = async (req, res) => {
   try {
     await Profile.updateProfile(req.params.id, req.body);
-    res.send('Profile updated successfully!');
+    const [rows] = await Profile.getProfileById(req.params.id);
+    res.status(200).json(rows[0]);
   } catch (err) {
-    res.status(500).send(`Error updating profile: ${err.message}`);
+    res.status(500).json({ error: `Error updating profile: ${err.message}` });
   }
 };
 

@@ -1,5 +1,7 @@
+
+
 // Getting the form by its ID.
-let addProfileForm = document.getElementById('add-profile-form-ajax');
+let addProfileForm = document.getElementById('add-profile-form');
 
 // Creating an event listener for the form.
 addProfileForm.addEventListener("submit", function (error) {
@@ -8,10 +10,10 @@ addProfileForm.addEventListener("submit", function (error) {
     error.preventDefault();
 
       // Get form input tags by ID.
-    let inputDietType = document.getElementById("input-diet_type");
-    let inputAllergies = document.getElementById("input-allergies");
-    let inputGoal = document.getElementById("input-goal");
-    let inputUsers_Id = document.getElementById("input-users_id");
+    let inputDietType = document.getElementById("input-diet_type-ajax");
+    let inputAllergies = document.getElementById("input-allergies-ajax");
+    let inputGoal = document.getElementById("input-goal-ajax");
+    let inputUsers_Id = document.getElementById("input-users_id-ajax");
     
 
     // Get the values that were entered into the form.
@@ -30,7 +32,7 @@ addProfileForm.addEventListener("submit", function (error) {
     
     // Create an XMLHttpRequest
     var xhttp = new XMLHttpRequest();
-    xhttp.open("POST", "/add-profile-ajax", true);
+    xhttp.open("POST", "/api/profiles", true);
     xhttp.setRequestHeader("Content-type", "application/json");
 
   
@@ -64,7 +66,7 @@ addRowToProfilesTable = (data) => {
     let Table = document.getElementById("profile-table");
 
     // Get the index where we should insert the new row.
-    let newRowIndex = currentTable.rows.length;
+    let newRowIndex = Table.rows.length;
 
     
     // This holds reference to the new row from the database query.

@@ -4,7 +4,7 @@ const userController = require('../controllers/userController');
 
 // Home Page
 router.get('/', (req, res) => {
-    res.send('<h1>Welcome to Foodable</h1><p>This is the home page.</p>');
+    res.render('index');   
 });
 
 // Login Page
@@ -12,6 +12,9 @@ router.get('/login', userController.showLogin);
 
 // Handle login form submission
 router.post('/login', userController.handleLogin);
+
+// Dashboard Page
+router.get('/dashboard', userController.showDashboard);
 
 // Sign Up Page
 router.get('/signup', userController.showSignup);

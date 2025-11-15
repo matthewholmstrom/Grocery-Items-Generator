@@ -35,7 +35,7 @@ updateProfileForm.addEventListener("submit", function (error) {
     
     
     var xhttp = new XMLHttpRequest();
-    xhttp.open("PUT", "/put-profile-ajax", true);
+    xhttp.open("PUT", `/api/profiles/${ProfileIdValue}`, true);
     xhttp.setRequestHeader("Content-type", "application/json");
 
    

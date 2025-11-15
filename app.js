@@ -4,7 +4,7 @@
 require('dotenv').config();
 const express = require('express');
 const app = express();
-PORT = 9124;
+PORT = 1342;
 const db = require('./database/db-connector')
 app.use(express.json());
 
@@ -62,10 +62,13 @@ const profileRoutes = require('./routes/profileRoutes');
 const groceryListRoutes = require('./routes/groceryListRoutes');
 const groceryListItemRoutes = require('./routes/groceryListItemRoutes');
 
+
 app.use('/', userRoutes);
 app.use('/api/profiles', profileRoutes);
 app.use('/api/grocery-lists', groceryListRoutes);
 app.use('/api/grocery-list-items', groceryListItemRoutes);
+
+
 
 
 // mock AI logic
@@ -250,6 +253,19 @@ app.get('/ai/health', (_req, res) => {
   
 const externalRouter = require('./src/routes/external');
 app.use('/ext', externalRouter);
+
+
+
+
+app.get('/ai-suggestions-view/:userId', (req, res) => {
+  const { userId } = req.params;
+  res.render('ai_suggestions', { userId });
+});
+
+app.get('/homepage', (req, res) => {
+  res.render('index');
+});
+
 
 /*
     LISTENER

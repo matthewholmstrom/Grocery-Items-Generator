@@ -33,7 +33,7 @@ addUserForm.addEventListener("submit", function (error) {
     
     // Create a new XMLHttpRequest object
     var xhttp = new XMLHttpRequest();
-    xhttp.open("POST", "/add-user-ajax", true);
+    xhttp.open("POST", "/api/users", true);
     xhttp.setRequestHeader("Content-type", "application/json");
 
     // If this is true then we have received a valid response.
