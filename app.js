@@ -4,7 +4,7 @@
 require('dotenv').config();
 const express = require('express');
 const app = express();
-PORT = 1342;
+PORT = 1992;
 const db = require('./database/db-connector')
 app.use(express.json());
 
@@ -265,6 +265,8 @@ app.get('/ai-suggestions-view/:userId', (req, res) => {
 app.get('/homepage', (req, res) => {
   res.render('index');
 });
+
+
 
 
 /*

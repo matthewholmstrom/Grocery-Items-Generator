@@ -40,8 +40,14 @@ addUserForm.addEventListener("submit", function (error) {
     xhttp.onreadystatechange = () => {
         if (xhttp.readyState == 4 && xhttp.status == 200) {
 
-            // Adds a new row to the table.
-            addRowToUserTable(xhttp.response);
+
+        let response = JSON.parse(xhttp.responseText);
+
+        // Converts the object received from backend into an array
+        let dataForTable = JSON.stringify([response.user]);
+
+        // Add new row to table
+        // addRowToUserTable(dataForTable);//E
 
             // Clears the form's input fields
             inputFirstName.value = '';
@@ -49,6 +55,11 @@ addUserForm.addEventListener("submit", function (error) {
             inputUserName.value = '';
             inputPassword.value = '';
             inputEmail.value = '';
+
+            // If the user was added into the users table, redirect to the dashboard page.
+            if (response.direct) {
+        window.location.href = response.direct;
+    }
         }
         else if (xhttp.readyState == 4 && xhttp.status != 200) {
             console.log("An error was triggered because of the input.")

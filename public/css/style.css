@@ -317,3 +317,148 @@ table td{
 .dashboard-item-main a:hover {
     background-color: #004687
 }
+
+
+
+.user-header {
+    position: fixed; 
+    top: 0;
+    width: 100%;
+    background-color: white;
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center;
+    padding: 15px 10px;
+    z-index: 1000; 
+}
+
+.user-header a {
+   font-weight: bold;
+   text-decoration: none;
+   color: black;
+   border-radius: 10px;
+   padding: 10px 20px;
+  
+}
+
+.user-header a:hover {
+   background-color: lightgrey;
+}
+
+.user-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    justify-content: flex-start;
+    background-color: lightblue; 
+    padding-top: 150px; 
+  
+ 
+}
+
+.user-group {
+    width: 850px;
+    border-radius: 12px;
+    padding: 45px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    gap: 35px; 
+}
+
+
+.user-table {
+    width: 95%;
+    border-collapse: collapse;
+}
+
+
+.user-table td {
+    font-size: 15px;
+    text-align: left;
+   
+}
+
+
+.user-table button {
+    border: none;
+    padding: 5px 8px;
+    background-color: cornflowerblue;
+    color: white;
+    
+}
+
+.user-table button:hover {
+    background-color: #004687;
+}
+
+
+form {
+    width: 50%; 
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    
+}
+
+form label {
+    margin-bottom: 3px;
+    font-weight: bold;
+    
+}
+
+form input, form select{
+    padding: 10px;
+    width: 95%;
+    font-size: 15px;
+
+}
+
+ input[type="submit"], form button {
+    border: none;
+    border-radius: 10px;
+    width: 250px;
+    padding: 10px;
+    background-color: cornflowerblue;
+    color: white;
+    font-size: 15px;
+    
+}
+
+input[type="submit"]:hover, form button:hover {
+    background-color: #004687;
+}
+
+
+
+
+
+.user-label {
+    margin-bottom: 3px;
+    font-weight: bold;
+    
+}
+
+.user-input{
+    padding: 10px;
+    width: 95%;
+    font-size: 15px;
+
+}
+
+.user-button {
+    border: none;
+    border-radius: 10px;
+    width: 250px;
+    padding: 10px;
+    background-color: cornflowerblue;
+    color: white;
+    font-size: 15px;
+    text-decoration: none;
+    
+}
+
+ .user-button:hover {
+    background-color: #004687;
+}

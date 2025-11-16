@@ -7,25 +7,27 @@
 </head>
 
 
-    <header>
+<body class = "user-body">
+
+    <header class = "user-header">
             <a href="/api/profiles">Profiles</a> 
             <a href="/homepage">Home</a> 
             <a href="/signup">Sign Up</a> 
-            <a href ="api/grocery-lists">Grocery Lists</a>
+            <a href ="/api/grocery-lists">Grocery Lists</a>
             <a href ="/dashboard">Dashboard</a>
-             <a href ="/food">Foods</a>
+             <a href ="/profile_settings">Profile Settings</a>
              <a href ="/api/grocery-list-items">Grocery List Items</a>
         </header>
 
 
- <div class = "dashboard-group">
+ <div class = "user-group">
         <h1>Manage Grocery List Items</h1>
 
 
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
 
 
-<table id="items-table">
+<table id="user-table">
 
    
     <thead>
@@ -58,7 +60,7 @@
         {{/each}}
     </tbody>
 </table>
-<script src="./js/delete_grocery_items.js"></script>
+<script src="/js/delete_grocery_items.js"></script>
 
 
 <h2>Adding Data using an HTML form</h2>
@@ -83,7 +85,7 @@
     <input type="submit">
 </form>
 
-<script src="./js/add_grocery_items.js"></script>
+<script src="/js/add_grocery_items.js"></script>
 
 
 
@@ -158,5 +160,7 @@
 
 </form>
 
-<script src="./js/update_grocery_items.js"></script>
+<script src="/js/update_grocery_items.js"></script>
  </div>
+
+ </body>
