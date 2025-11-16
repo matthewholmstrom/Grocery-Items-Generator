@@ -1,5 +1,6 @@
 
 const User = require('../models/userModel.js');
+const GroceryList = require('../models/groceryListModel');
 
 // Login Page
 exports.showLogin = (req, res) => {
@@ -17,10 +18,14 @@ exports.handleLogin = async (req, res) => {
 };
 
 // Dashboard Page
-exports.showDashboard = (req, res) => {
-  res.render('dashboard'); 
+exports.showDashboard = async (req, res) => {
+  try {
+    const [rows] = await GroceryList.getAllGroceryLists();
+    res.render('dashboard', { data: rows });
+  } catch (err) {
+    res.status(500).send(`Error loading dashboard: ${err.message}`);
+  }
 };
-
 
 // Sign Up Page
 exports.showSignup = async (req, res) => {
@@ -32,13 +37,18 @@ exports.showSignup = async (req, res) => {
   }
 };
 
-// Handle signup form submission
+// Handle Signup
 exports.handleSignup = async (req, res) => {
     try {
-        await User.createUser(req.body);
-        res.status(201).send('User created successfully!');
-    }   catch (err) {
-        res.status(500).send(`Error creating user: ${err.message}`);
+        const [result] = await User.createUser(req.body);
+        const [rows] = await User.getUserById(result.insertId);
+        res.status(200).json({
+            success: true,
+            user: rows[0],    
+            direct: "/api/profiles"
+        });
+    } catch (err) {
+        res.status(500).json(`Error fetching user: ${err.message}`);
     }
 };
 
@@ -91,7 +101,6 @@ exports.deleteUser = async (req, res) => {
 exports.showProfile = (req, res) => {
      res.render('profiles');
 };
-
 
 // Handle profile form submission
 exports.saveProfile = (req, res) => {

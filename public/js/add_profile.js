@@ -37,16 +37,18 @@ addProfileForm.addEventListener("submit", function (error) {
 
   
     xhttp.onreadystatechange = () => {
-        if (xhttp.readyState == 4 && xhttp.status == 200) {
+        if (xhttp.readyState == 4 && xhttp.status == 201) {
 
             // Adds a new row to the table.
-            addRowToProfilesTable(xhttp.response);
+           // addRowToProfilesTable(xhttp.response);//
 
 
             inputDietType.value = '';
             inputAllergies.value = '';
             inputGoal.value = '';
             inputUsers_Id.value = '';
+
+            window.location.href = '/dashboard';
         }
         else if (xhttp.readyState == 4 && xhttp.status != 200) {
             console.log("There was an error with the input.")

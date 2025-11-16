@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const userIdInput = document.getElementById('user_id_input');
 
     suggestionsButton.addEventListener('click', async () => {
+        event.preventDefault(); 
         const usersId = userIdInput.value.trim();
         if (!usersId) {
             throw Error('Enter a Valid User ID');

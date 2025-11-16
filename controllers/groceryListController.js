@@ -11,7 +11,6 @@ exports.showList = (req, res) => {
     res.send(`<h1>Grocery List ${listId}</h1>`);
   };
 
-
 // Render Grocery Lists
 exports.renderAllGroceryLists = async (req, res) => {
   try {
@@ -27,7 +26,6 @@ exports.addItem = (req, res) => {
     const listId = req.params.id;
     res.send(`Adding item to grocery list ${listId}`);
   };
-
 
 exports.createGroceryList = async (req, res) => {
   try {

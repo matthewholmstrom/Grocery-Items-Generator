@@ -10,7 +10,7 @@ function deleteItem(itemID) {
     
   
     var xhttp = new XMLHttpRequest();
-    xhttp.open("DELETE", "/delete-grocery_items-ajax", true);
+    xhttp.open("DELETE", `/api/grocery-list-items/${itemID}`, true);
     xhttp.setRequestHeader("Content-type", "application/json");
 
    
