@@ -1,70 +1,62 @@
-document.addEventListener('DOMContentLoaded', async () => {
-
+document.addEventListener('DOMContentLoaded', () => {
+    const suggestionsButton = document.getElementById('suggestions_button');
+    const userIdInput = document.getElementById('user_id_input');
   
-  //Get suggestions_button from ai_suggestions.hbs
-  const suggestionsButton = document.getElementById('suggestions_button');
-  const userIdInput = document.getElementById('user_id_input');
-
-    suggestionsButton.addEventListener('click', async () => {
-        event.preventDefault(); 
-        const usersId = userIdInput.value.trim();
-        if (!usersId) {
-            throw Error('Enter a Valid User ID');
-        }
-
-
-    try {
+    suggestionsButton.addEventListener('click', async (event) => {
+      event.preventDefault();
+  
+      const usersId = userIdInput.value.trim();
+      if (!usersId) {
+        alert('Enter a valid User ID');
+        return;
+      }
+  
+      try {
         const response = await fetch(`/ai-suggestions/${usersId}`);
-        if (!response.ok) throw Error('Could not fetch the suggestions');
-
-
-        //Store the respons object in a constant
-        const safeMeals = await response.json();
-
-        
-       //Get elements by ID from ai_suggestions.hbs
-        dietType = document.getElementById('diet_type')
-        allergies = document.getElementById('allergies')
-        goal = document.getElementById('goal')
-
-        dietType.innerHTML = safeMeals.profile.diet_type;
-        allergies.innerHTML = safeMeals.profile.allergies;
-        goal.innerHTML = safeMeals.profile.goal;
-
-
-        // Display the suggested meals
+        if (!response.ok) throw new Error('Could not fetch the suggestions');
+  
+        const data = await response.json();
+        // data = { users_id, profile, grocery_list: [...] }
+  
+        // ---- Profile info ----
+        const dietTypeEl = document.getElementById('diet_type');
+        const allergiesEl = document.getElementById('allergies');
+        const goalEl = document.getElementById('goal');
+  
+        dietTypeEl.textContent = data.profile?.diet_type || '';
+        allergiesEl.textContent = data.profile?.allergies || '';
+        goalEl.textContent = data.profile?.goal || '';
+  
+        // ---- Grocery list ----
         const mealsGroup = document.getElementById('base_meals');
         mealsGroup.innerHTML = '';
-
-        //Iterate through all the meals
-        safeMeals.grocery_suggestions.forEach(suggestion => {
-            const mealSection = document.createElement('section');
-           
-            const nameOfMeal = document.createElement('h2');
-            nameOfMeal.innerHTML = suggestion.meal_name;
-
-            const why = document.createElement('p');
-            why.innerHTML = suggestion.why_it_fits_goal;
-
-            const itemList = document.createElement('ul');
-
-            //Iterate through all the ingredients.
-            suggestion.grocery_items.forEach(item => {
-                const li = document.createElement('li');
-                li.innerHTML = item;
-                itemList.appendChild(li);
-            });
-
-            mealSection.appendChild(nameOfMeal);
-            mealSection.appendChild(why);
-            mealSection.appendChild(itemList);
-
-            mealsGroup.appendChild(mealSection);
+  
+        const groceryList = data.grocery_list || [];
+  
+        if (!Array.isArray(groceryList) || groceryList.length === 0) {
+          mealsGroup.textContent = 'No grocery items returned.';
+          return;
+        }
+  
+        const list = document.createElement('ul');
+  
+        groceryList.forEach((item) => {
+          const li = document.createElement('li');
+  
+          const name = item.name || 'Item';
+          const qty = item.qty ? ` – ${item.qty}` : '';
+          const notes = item.notes ? ` (${item.notes})` : '';
+  
+          li.textContent = `${name}${qty}${notes}`;
+          list.appendChild(li);
         });
-
-        //Error handling
-    } catch (error) {
+  
+        mealsGroup.appendChild(list);
+      } catch (error) {
         console.error(error);
-        document.getElementById('base_meals').textContent = 'Error: could not load suggestions';
-    }
-})})
+        document.getElementById('base_meals').textContent =
+          'Error: could not load suggestions';
+      }
+    });
+  });
+  
