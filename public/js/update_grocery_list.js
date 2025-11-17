@@ -32,7 +32,7 @@ updateListForm.addEventListener("submit", function (error) {
    
 
     var xhttp = new XMLHttpRequest();
-    xhttp.open("PUT", "/put-grocery-ajax", true);
+    xhttp.open("PUT", `/api/grocery-lists/${listIDValue}`, true);
     xhttp.setRequestHeader("Content-type", "application/json");
 
    

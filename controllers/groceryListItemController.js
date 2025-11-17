@@ -1,9 +1,11 @@
 const GroceryListItem = require('../models/groceryListItemModel');
 
 exports.createItem = async (req, res) => {
+  console.log(req.body);
   try {
-    await GroceryListItem.createItem(req.body);
-    res.status(201).send('Grocery list item created successfully!');
+    const [result] = await GroceryListItem.createItem(req.body);
+    const [rows] = await GroceryListItem.getItemById(result.insertId);
+    res.status(200).json(rows); 
   } catch (err) {
     res.status(500).send(`Error creating item: ${err.message}`);
   }
@@ -38,9 +40,11 @@ exports.getItemsByListId = async (req, res) => {
 };
 
 exports.updateItem = async (req, res) => {
+  console.log(req.body);
   try {
     await GroceryListItem.updateItem(req.params.id, req.body);
-    res.send('Grocery list item updated successfully!');
+    const [rows] = await GroceryListItem.getItemById(req.params.id);
+    res.status(200).json(rows[0]);
   } catch (err) {
     res.status(500).send(`Error updating item: ${err.message}`);
   }

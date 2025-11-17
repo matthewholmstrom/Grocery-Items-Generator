@@ -89,19 +89,6 @@
 {{!-- This is used to handle DOM manipulation and AJAX request --}}
 <script src="./js/add_grocery_list.js"></script>
 
-
-<h2>Search Using an HTML Form</h2>
-<p>Search by title using the field below. Partial title names are OK too!</p>
-<form id="search-grocery-html" method='GET' action='/grocery_list'>
-    <label for="input-title">Search by title: </label>
-    <input type="text" name="title" id="input-title-html-search">
-    
-    <input type="submit">
-    <a href='/grocery_list'><button>Reset</button></a>
-</form>
-
-
-
 <h2>Updating A User's Grocery List Form</h2>
 <p>To update a specific user's grocery list select the  list ID from the drop-down menu on the left and then enter the user's name and the list's title.</p>
 <form id="update-grocery-form-ajax">
@@ -126,7 +113,7 @@
 
 </form>
 
-<script src="./js/update_grocery_list.js"></script>
+<script src="/js/update_grocery_list.js"></script>
 
 
 

@@ -30,13 +30,13 @@ exports.getItemsByListId = async (grocery_lists_id) => {
 };
 
 exports.updateItem = async (id, updatedData) => {
-  const { item_name, quantity, is_checked, foods_id } = updatedData;
+  const { item_name, quantity, is_checked, grocery_lists_id, foods_id } = updatedData;
   const sql = `
     UPDATE grocery_list_items
-    SET item_name = ?, quantity = ?, is_checked = ?, foods_id = ?
+    SET item_name = ?, quantity = ?, is_checked = ?, grocery_lists_id = ?, foods_id = ?
     WHERE id = ?
   `;
-  return db.promise().query(sql, [item_name, quantity, is_checked, foods_id, id]);
+  return db.promise().query(sql, [item_name, quantity, is_checked, grocery_lists_id, foods_id, id]);
 };
 
 exports.deleteItem = async (id) => {

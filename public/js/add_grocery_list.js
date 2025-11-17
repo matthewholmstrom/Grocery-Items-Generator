@@ -1,5 +1,5 @@
 // Getting the form by its ID.
-let addListForm = document.getElementById('add-grocery-form-ajax');
+let addListForm = document.getElementById('add-grocery-form');
 
 // Adding an event listener which calls a function when the form is submitted.
 addListForm.addEventListener("submit", function (error) {
@@ -9,8 +9,8 @@ addListForm.addEventListener("submit", function (error) {
 
     
     // Get form input tags by ID.
-    let inputTitle = document.getElementById("input-title");
-    let inputUsersId = document.getElementById("input-users_id");
+    let inputTitle = document.getElementById("input-title-ajax");
+    let inputUsersId = document.getElementById("input-users_id-ajax");
 
     let titleValue = inputTitle.value;
     let usersIdValue = inputUsersId.value;
@@ -25,7 +25,7 @@ addListForm.addEventListener("submit", function (error) {
     
 
     var xhttp = new XMLHttpRequest();
-    xhttp.open("POST", "/add-grocery-ajax", true);
+    xhttp.open("POST", "/api/grocery-lists", true);
     xhttp.setRequestHeader("Content-type", "application/json");
 
    

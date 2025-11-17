@@ -1,5 +1,5 @@
 // Getting the form by its ID.
-let addItemsForm = document.getElementById('add-items-form-ajax');
+let addItemsForm = document.getElementById('add-items-form');
 
 // Adding an event listener which calls a function when the form is submitted.
 addItemsForm.addEventListener("submit", function (error) {
@@ -8,17 +8,17 @@ addItemsForm.addEventListener("submit", function (error) {
     error.preventDefault();
 
     // Get form input tags by ID.
-    let inputItemName = document.getElementById("input-item_name");
-    let inputQuantity = document.getElementById("input-quantity");
-    let inputIsChecked= document.getElementById("input-is_checked");
-    let inputGroceryListsId = document.getElementById("input-grocery_lists_id");
-    let inputFoodsId = document.getElementById("input-foods_id");
+    let inputItemName = document.getElementById("input-item_name-ajax");
+    let inputQuantity = document.getElementById("input-quantity-ajax");
+    let inputIsChecked= document.getElementById("input-is_checked-ajax");
+    let inputGroceryListsId = document.getElementById("input-grocery_lists_id-ajax");
+    let inputFoodsId = document.getElementById("input-foods_id-ajax");
 
 
     // Get the values that the user entered into the form.
     let itemNameValue = inputItemName.value;
-    let quantityValue = inputQuantity.value;
-    let isCheckedValue = inputIsChecked.value;
+    let quantityValue = parseInt(inputQuantity.value);
+    let isCheckedValue = inputIsChecked.checked ? 1 : 0;
     let groceryListsIdValue = inputGroceryListsId.value;
     let foodsIdValue = inputFoodsId.value;
 
@@ -35,7 +35,7 @@ addItemsForm.addEventListener("submit", function (error) {
 
     // Create a new XMLHttpRequest object
     var xhttp = new XMLHttpRequest();
-    xhttp.open("POST", "/add-items-ajax", true);
+    xhttp.open("POST", "/api/grocery-list-items", true);
     xhttp.setRequestHeader("Content-type", "application/json");
 
 
