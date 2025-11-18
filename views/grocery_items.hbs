@@ -88,45 +88,6 @@
 <script src="/js/add_grocery_items.js"></script>
 
 
-
-
-<h2>Adding Data with AJAX</h2>
-<p>To add a new item, please enter its information below and click 'Submit'!</p>
-<form id="add-items-form-ajax">
-   
-
-    <label for="input-item_name">Item Name: </label>
-    <input type="text" name="input-item_name" id="input-item_name">
-
-    <label for="input-quantity">Quantity: </label>
-    <input type="number" name="input-quantity" id="input-quantity">
-
-    <label for="input-is_checked">Is Checked: </label>
-    <input type="checkbox" id="input-is_checked" name="input-is_checked" value="true">
-
-    <label for="input-grocery_lists_id">Grocery Lists ID: </label>
-    <input type="number" name="input-grocery_lists_id" id="input-grocery_lists_id">
-
-    <label for="input-foods_id">Foods ID: </label>
-    <input type="number" name="input-foods_id" id="input-foods_id">
-    
-    <input type="submit">
-</form>
-
-
-
-
-
-<h2>Search Using an HTML Form</h2>
-<p>Search by item name using the field below. Partial item names are OK too!</p>
-<form id="search-items-html" method='GET' action='/grocery_items'>
-    <label for="input-item_name">Search by Items Name: </label>
-    <input type="text" name="input-item_name" id="input-item_name-html-search">
-    
-    <input type="submit">
-    <a href='/grocery_items'><button>Reset</button></a>
-</form>
-
 <h2>Updating A Item's Form</h2>
 <p>To update a specific grocery list item select the item ID from the drop-down menu on the left and the desired input on the right</p>
 <form id="update-items-form-ajax">
@@ -139,20 +100,20 @@
         {{/each}}
     </select>
 
-    <label for="input-item_name">Item Name: </label>
-    <input type="text" name="input-item_name" id="input-item_name">
+    <label for="input-item_name-update">Item Name: </label>
+    <input type="text" name="input-item_name-update" id="input-item_name-update">
 
-    <label for="input-quantity">Quantity: </label>
-    <input type="number" name="input-quantity" id="input-quantity">
+    <label for="input-quantity-update">Quantity: </label>
+    <input type="number" name="input-quantity-update" id="input-quantity-update">
 
-    <label for="input-is_checked">Is Checked: </label>
-    <input type="checkbox" id="input-is_checked" name="input-is_checked" value="true">
+    <label for="input-is_checked-update">Is Checked: </label>
+    <input type="checkbox" id="input-is_checked-update" name="input-is_checked-update" value="true">
 
-    <label for="input-grocery_lists_id">Grocery Lists ID: </label>
-    <input type="number" name="input-grocery_lists_id" id="input-grocery_lists_id">
+    <label for="input-grocery_lists_id-update">Grocery Lists ID: </label>
+    <input type="number" name="input-grocery_lists_id-update" id="input-grocery_lists_id-update">
 
-    <label for="input-foods_id">Foods ID: </label>
-    <input type="number" name="input-foods_id" id="input-foods_id">
+    <label for="input-foods_id-update">Foods ID: </label>
+    <input type="number" name="input-foods_id-update" id="input-foods_id-update">
       
 
    

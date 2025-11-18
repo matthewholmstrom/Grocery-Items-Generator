@@ -6,10 +6,10 @@ var mysql = require('mysql2')
 // Create a 'connection pool' using the provided credentials
 var pool = mysql.createPool({
     connectionLimit : 10,
-    host            : 'localhost',
-    user            : 'root',
-    password        : 'Popthecat13$',
-    database        : 'foodable'
+    host            :
+    user            : 
+    password        : 
+    database        : 
 })
 
 // Export it for use in our applicaiton

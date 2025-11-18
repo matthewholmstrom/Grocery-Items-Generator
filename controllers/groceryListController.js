@@ -29,8 +29,9 @@ exports.addItem = (req, res) => {
 
 exports.createGroceryList = async (req, res) => {
   try {
-    await GroceryList.createGroceryList(req.body);
-    res.status(201).send('Grocery list created successfully!');
+    const [result] = await GroceryList.createGroceryList(req.body);
+    const [row] = await GroceryList.getGroceryListById(result.insertId);
+    res.status(200).json(row); 
   } catch (err) {
     res.status(500).send(`Error creating grocery list: ${err.message}`);
   }

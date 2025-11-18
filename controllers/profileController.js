@@ -1,6 +1,7 @@
 const Profile = require('../models/profileModel');
 
 exports.createProfile = async (req, res) => {
+  console.log(req.body)
   try {
     const { diet_type, allergies, goal, users_id } = req.body;
     const [result] = await Profile.createProfile({ diet_type, allergies, goal, users_id });

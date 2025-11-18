@@ -13,15 +13,15 @@ updateItemForm.addEventListener("submit", function (error) {
     let inputItemName = document.getElementById("input-item_name-update");
     let inputQuantity = document.getElementById("input-quantity-update");
     let inputIsChecked = document.getElementById("input-is_checked-update");
-    let inputListId = document.getElementById("input-item_grocery_lists_id-update");
+    let inputListId = document.getElementById("input-grocery_lists_id-update");
     let inputFoodsId = document.getElementById("input-foods_id-update");
 
 
     // Get the values from the form fields
     let itemsIdValue = inputItemsId.value;
     let itemsNameValue = inputItemName.value;
-    let quantityValue = inputQuantity.value;
-    let isCheckedValue = inputIsChecked.value;
+    let quantityValue = parseInt(inputQuantity.value);
+    let isCheckedValue = inputIsChecked.checked ? 1 : 0;
     let listIdValue = inputListId.value;
     let foodsIdValue = inputFoodsId.value;
 
@@ -40,7 +40,7 @@ updateItemForm.addEventListener("submit", function (error) {
 
     //Create the reqquest object
     var xhttp = new XMLHttpRequest();
-    xhttp.open("PUT", "/put-items-ajax", true);
+    xhttp.open("PUT", `/api/grocery-list-items/${itemsIdValue}`, true);
     xhttp.setRequestHeader("Content-type", "application/json");
 
   
