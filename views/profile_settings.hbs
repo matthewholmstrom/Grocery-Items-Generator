@@ -22,54 +22,14 @@
         
         <h1>Profile Settings Page</h1>
 
-<p>Please enter your profile information below and click submit.</p>
+
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
 
 
-<table id="profile-table" class = "user-table">
 
-
-    <thead>
-
-        {{!-- Used to populate the header cells so that we know what each column means. --}}
-        <tr>
-            {{#each data.[0]}}
-            <th>
-                {{@key}}
-            </th>
-            {{/each}}
-            <th>Delete</th>
-        </tr>
-    </thead>
-
-    
-    <tbody>
-
-        {{!-- This is used to populate each row with the correct values from our database. --}}
-
-        {{#each data}}
-        <tr data-value={{this.id}}>
-            <td>{{this.diet_type}}</td>
-            <td>{{this.allergies}}</td>     
-            <td>{{this.goal}}</td>
-            <td>{{this.users_id}}</td>
-            <td>{{this.id}}</td>
-            
-            <td><button onclick="deleteProfile({{this.id}})">Delete</button></td>
-        </tr>
-        {{/each}}
-    </tbody>
-</table>
 <script src="/js/delete_profile.js"></script>
 
-<p>Search by Allergies</p>
-<form id="search-profile-html" method='GET' action='/profiles'>
-    <label for="input-allergies">Search by Allergies: </label>
-    <input type="text" name="allergies" id="input-allergies-html-search">
-    
-    <input type="submit">
-    <a href='/profiles'><button>Reset</button></a>
-</form>
+
 
 
 <h2>Updating A User's Profile Form</h2>

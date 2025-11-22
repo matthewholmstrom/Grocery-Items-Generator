@@ -4,7 +4,7 @@
 require('dotenv').config();
 const express = require('express');
 const app = express();
-PORT = 1002;
+PORT = 8719;
 const db = require('./database/db-connector')
 app.use(express.json());
 const { GoogleGenerativeAI } = require("@google/generative-ai");
@@ -16,7 +16,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Handlebars
 const { engine } = require('express-handlebars');
-var exphbs = require('express-handlebars');     // Import express-handlebars
+var exphbs = require('express-handlebars');    
 app.engine('.hbs', engine({extname: ".hbs"}));
 app.set('view engine', '.hbs');
 
@@ -200,6 +200,15 @@ app.get('/ai-suggestions-view/:userId', (req, res) => {
     res.render('index');
   });
 
+app.get('/profile_settings', async (req, res) => {
+    const sql = `SELECT * FROM profiles`;
+    try {
+        const [rows] = await db.pool.promise().query(sql);
+        res.render('profile_settings', { data: rows });
+    } catch (err) {
+        res.status(500).send(`Error fetching profile by settings: ${err.message}`);
+    }
+});
 /*
     LISTENER
 */

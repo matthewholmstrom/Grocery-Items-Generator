@@ -25,13 +25,13 @@ exports.getProfileByUserId = async (users_id) => {
 };
 
 exports.updateProfile = async (id, updatedData) => {
-  const { diet_type, allergies, goal } = updatedData;
+  const { diet_type, allergies, goal, users_id } = updatedData;
   const sql = `
     UPDATE profiles
-    SET diet_type = ?, allergies = ?, goal = ?
+    SET diet_type = ?, allergies = ?, goal = ?, users_id = ?
     WHERE id = ?
   `;
-  return db.promise().query(sql, [diet_type, allergies, goal, id]);
+  return db.promise().query(sql, [diet_type, allergies, goal, users_id, id]);
 };
 
 exports.deleteProfile = async (id) => {
