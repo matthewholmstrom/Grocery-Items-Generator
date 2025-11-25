@@ -8,7 +8,7 @@ PORT = 8719;
 const db = require('./database/db-connector')
 app.use(express.json());
 const { GoogleGenerativeAI } = require("@google/generative-ai");
-const genAI = new GoogleGenerativeAI();
+const genAI = new GoogleGenerativeAI("");
 
 // Middleware
 app.use(express.json());
@@ -206,7 +206,7 @@ app.get('/profile_settings', async (req, res) => {
         const [rows] = await db.pool.promise().query(sql);
         res.render('profile_settings', { data: rows });
     } catch (err) {
-        res.status(500).send(`Error fetching profile by settings: ${err.message}`);
+        res.status(500).send(`Error fetching profile settings: ${err.message}`);
     }
 });
 /*
