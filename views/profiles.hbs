@@ -6,6 +6,8 @@
 </head>
    
 <body class = "user-body">
+
+   {{!-- Common header used on most of the pages --}}
    <header class = "user-header">
             <a href="/api/profiles">Profiles</a> 
             <a href="/homepage">Home</a> 
@@ -18,14 +20,12 @@
 
 
         <div class = "user-group">
-
-        
         <h1>Profile Page</h1>
 
 <p>Please enter your profile information below and click submit.</p>
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
 
-
+{{!-- Form for adding a new profile --}}
 <form id="add-profile-form">
   <label for="input-diet_type-ajax">Diet Type:</label>
   <input type="text" id="input-diet_type-ajax" placeholder="Enter Your Diet Type">
@@ -45,7 +45,6 @@
 
 {{!-- This is used to handle DOM manipulation and AJAX request --}}
 <script src="/js/add_profile.js"></script>
-
 
 </div>
 

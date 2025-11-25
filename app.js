@@ -195,11 +195,13 @@ app.get('/ai-suggestions-view/:userId', (req, res) => {
     const { userId } = req.params;
     res.render('ai_suggestions', { userId });
   });
-  
+
+  // Renders the homepage
   app.get('/homepage', (req, res) => {
     res.render('index');
   });
 
+  // Renders the profile settings page
 app.get('/profile_settings', async (req, res) => {
     const sql = `SELECT * FROM profiles`;
     try {

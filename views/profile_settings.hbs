@@ -6,6 +6,7 @@
 </head>
    
 <body class = "user-body">
+     {{!-- Common header used on most of the pages --}}
    <header class = "user-header">
             <a href="/api/profiles">Profiles</a> 
             <a href="/homepage">Home</a> 
@@ -18,10 +19,7 @@
 
 
         <div class = "user-group">
-
-        
         <h1>Profile Settings Page</h1>
-
 
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
 
@@ -30,10 +28,10 @@
 <script src="/js/delete_profile.js"></script>
 
 
-
-
 <h2>Updating A User's Profile Form</h2>
 <p>To update a specific user's profile select their user ID from the drop-down menu on the left and enter their new profile information.</p>
+
+ {{!-- Form used to update profile information --}}
 <form id="update-profile-form-ajax">
 
     <label for="input-fullname">Profiles's ID </label>
@@ -61,6 +59,7 @@
 
 </form>
 
+ {{!-- Script for updating a profile --}}
 <script src="/js/update_profile.js"></script>
 
 </div>

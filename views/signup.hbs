@@ -9,8 +9,8 @@
 
 <body class = "user-body">
 
+  {{!-- Common header used on most of the pages --}}
      <header class = "user-header">
-
              <a href="/api/profiles">Profiles</a> 
             <a href="/homepage">Home</a> 
             <a href="/signup">Sign Up</a> 
@@ -18,7 +18,6 @@
             <a href ="/dashboard">Dashboard</a>
              <a href ="/profile_settings">Profile Settings</a>
              <a href ="/api/grocery-list-items">Grocery List Items</a>
-
         </header>
 
 
@@ -27,6 +26,7 @@
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
 
 
+{{!-- Form for adding a new user --}}
 <p>To sign up, please enter your information below and click `Submit`!</p>
 <form id="add-user-form-ajax" method="POST" action="/add-user-form-ajax">
     <label for="input-username">Username: </label>

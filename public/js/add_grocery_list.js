@@ -51,8 +51,6 @@ addListForm.addEventListener("submit", function (error) {
 
 })
 
-
-
 addRowToListTable = (data) => {
 
     
@@ -94,7 +92,6 @@ addRowToListTable = (data) => {
     row.appendChild(deleteCell);
     
    
-
     row.setAttribute('data-value', newRow.id);
     
 
