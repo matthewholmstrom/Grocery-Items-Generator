@@ -6,7 +6,6 @@
      <link rel="stylesheet" href="/css/style.css">
 </head>
 
-
 <body class = "user-body">
     <header class = "user-header">
             <a href="/api/profiles">Profiles</a> 
@@ -21,11 +20,7 @@
         <div class = "user-group">
         <h1>Manage Grocery Lists</h1>
 
-
-
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
-
-
 
 <table id="grocery-table" class = "user-table">
 
@@ -62,7 +57,7 @@
 
 
 <h2>Adding Data using an HTML form</h2>
-<p>To add a new grocery lisy please enter their information below and click `Submit`!</p>
+<p>To add a new grocery list please enter their information below and click `Submit`!</p>
 <form id="add-grocery-form" method="POST" action="/add-grocery-form">
     
     <label for="input-title">Title: </label>
@@ -102,6 +97,7 @@
 
 </form>
 
+ {{!-- Update grocery list script--}}
 <script src="/js/update_grocery_list.js"></script>
 
 </div>

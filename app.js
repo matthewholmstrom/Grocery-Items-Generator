@@ -4,11 +4,11 @@
 require('dotenv').config();
 const express = require('express');
 const app = express();
-PORT = 1002;
+PORT = 8719;
 const db = require('./database/db-connector')
 app.use(express.json());
 const { GoogleGenerativeAI } = require("@google/generative-ai");
-const genAI = new GoogleGenerativeAI();
+const genAI = new GoogleGenerativeAI("");
 
 // Middleware
 app.use(express.json());
@@ -16,7 +16,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Handlebars
 const { engine } = require('express-handlebars');
-var exphbs = require('express-handlebars');     // Import express-handlebars
+var exphbs = require('express-handlebars');    
 app.engine('.hbs', engine({extname: ".hbs"}));
 app.set('view engine', '.hbs');
 
@@ -195,11 +195,22 @@ app.get('/ai-suggestions-view/:userId', (req, res) => {
     const { userId } = req.params;
     res.render('ai_suggestions', { userId });
   });
-  
+
+  // Renders the homepage
   app.get('/homepage', (req, res) => {
     res.render('index');
   });
 
+  // Renders the profile settings page
+app.get('/profile_settings', async (req, res) => {
+    const sql = `SELECT * FROM profiles`;
+    try {
+        const [rows] = await db.pool.promise().query(sql);
+        res.render('profile_settings', { data: rows });
+    } catch (err) {
+        res.status(500).send(`Error fetching profile settings: ${err.message}`);
+    }
+});
 /*
     LISTENER
 */

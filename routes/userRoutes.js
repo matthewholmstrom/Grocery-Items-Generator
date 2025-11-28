@@ -22,11 +22,6 @@ router.get('/signup', userController.showSignup);
 // Handle signup form submission
 router.post('/signup', userController.handleSignup);
 
-// Profile settings page
-router.get('/profile_settings', (req, res) => {
-    res.render('profile_settings');
-});
-
 // Profile Setup Page
 router.get('/profile', userController.showProfile);
 

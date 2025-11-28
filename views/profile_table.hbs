@@ -1,0 +1,35 @@
+<table id="profile-table" class = "user-table">
+
+<p>Please enter your profile information below and click submit.</p>
+
+    <thead>
+
+        {{!-- Used to populate the header cells so that we know what each column means. --}}
+        <tr>
+            {{#each data.[0]}}
+            <th>
+                {{@key}}
+            </th>
+            {{/each}}
+            <th>Delete</th>
+        </tr>
+    </thead>
+
+    
+    <tbody>
+
+        {{!-- This is used to populate each row with the correct values from our database. --}}
+
+        {{#each data}}
+        <tr data-value={{this.id}}>
+            <td>{{this.diet_type}}</td>
+            <td>{{this.allergies}}</td>     
+            <td>{{this.goal}}</td>
+            <td>{{this.users_id}}</td>
+            <td>{{this.id}}</td>
+            
+            <td><button onclick="deleteProfile({{this.id}})">Delete</button></td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
