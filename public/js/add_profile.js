@@ -47,8 +47,8 @@ addProfileForm.addEventListener("submit", function (error) {
             inputGoal.value = '';
             inputUsers_Id.value = '';
 
-            window.location.href = '/dashboard';
-        }
+            window.location.href = '/dashboard';     /*used idea from ChatGPT below for redirecting to dashboard page after adding a profile */
+        }                                            /*https://chatgpt.com/share/692b4195-1e9c-800b-ac3a-f4a0434829dd*/
         else if (xhttp.readyState == 4 && xhttp.status != 200) {
             console.log("There was an error with the input.")
         }

@@ -19,10 +19,10 @@ updateItemForm.addEventListener("submit", function (error) {
 
     // Get the values from the form fields
     let itemsIdValue = inputItemsId.value;
-    let itemsNameValue = inputItemName.value;
-    let quantityValue = parseInt(inputQuantity.value);
-    let isCheckedValue = inputIsChecked.checked ? 1 : 0;
-    let listIdValue = inputListId.value;
+    let itemsNameValue = inputItemName.value;           /* Used ChatGPT in lines below. It told me that I needed to convert these values to be able to add a grocery item using a form with a checkbox form field */
+    let quantityValue = parseInt(inputQuantity.value);  /*https://chatgpt.com/share/692b4dea-6540-800b-89d3-2e89995d979e */
+    let isCheckedValue = inputIsChecked.checked ? 1 : 0;   /*https://chatgpt.com/share/692b4dea-6540-800b-89d3-2e89995d979e */
+    let listIdValue = inputListId.value; 
     let foodsIdValue = inputFoodsId.value;
 
 
@@ -75,8 +75,9 @@ function updateRow(data, itemID){
       
 
        if (table.rows[i].getAttribute("data-value") == itemID) {
-
-            
+ 
+            //Used ChatGPT for help with updating rows in a table. Used the cells() method like in the ChatGPT prompt below.
+            // https://chatgpt.com/share/692b524a-ac74-800b-b8a1-e18ae9bd6808
             let itemsNameCell = row.cells[1];
             let quantityCell = row.cells[2];
             let isCheckedCell = row.cells[3];

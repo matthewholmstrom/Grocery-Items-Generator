@@ -55,10 +55,12 @@ function updateRow(data, foodID){
 
     for (let i = 0, row; row = table.rows[i]; i++) {
 
-        //iterate through rows
+       //iterate through rows
        //rows would be accessed using the "row" variable assigned in the for loop
        if (table.rows[i].getAttribute("data-value") == foodID) {
 
+           //Used ChatGPT for help with updating rows in a table. Used the cells() method like in the ChatGPT prompt below.
+           // https://chatgpt.com/share/692b524a-ac74-800b-b8a1-e18ae9bd6808
            let foodNameCell = row.cells[1];
 
            foodNameCell.innerHTML.parsedData.name;

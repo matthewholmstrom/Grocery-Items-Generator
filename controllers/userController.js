@@ -43,9 +43,9 @@ exports.handleSignup = async (req, res) => {
         const [result] = await User.createUser(req.body);
         const [rows] = await User.getUserById(result.insertId);
         res.status(200).json({
-            success: true,
-            user: rows[0],    
-            direct: "/api/profiles"
+            success: true,           /*used ChatGPT with redirecting to profiles page after adding a user */
+            user: rows[0],           /*https://chatgpt.com/share/692b4195-1e9c-800b-ac3a-f4a0434829dd*/
+            direct: "/api/profiles"  /*https://chatgpt.com/share/692b4195-1e9c-800b-ac3a-f4a0434829dd*/
         });
     } catch (err) {
         res.status(500).json(`Error fetching user: ${err.message}`);
