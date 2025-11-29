@@ -16,9 +16,9 @@ addItemsForm.addEventListener("submit", function (error) {
 
 
     // Get the values that the user entered into the form.
-    let itemNameValue = inputItemName.value;
-    let quantityValue = parseInt(inputQuantity.value);
-    let isCheckedValue = inputIsChecked.checked ? 1 : 0;
+    let itemNameValue = inputItemName.value;              /* Used ChatGPT in lines below. It told me that I needed to convert these values to be able to add a grocery item using a form with a checkbox form field */
+    let quantityValue = parseInt(inputQuantity.value);    /*https://chatgpt.com/share/692b4dea-6540-800b-89d3-2e89995d979e */
+    let isCheckedValue = inputIsChecked.checked ? 1 : 0;  /*https://chatgpt.com/share/692b4dea-6540-800b-89d3-2e89995d979e */
     let groceryListsIdValue = inputGroceryListsId.value;
     let foodsIdValue = inputFoodsId.value;
 

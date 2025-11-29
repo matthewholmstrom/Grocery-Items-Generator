@@ -66,6 +66,8 @@ function updateRow(data, listID) {
 
            
             //Getting row cells that correspond to our database columns.
+            //Used ChatGPT for help with updating rows in a table. Used the cells() method like in the ChatGPT prompt below.
+            // https://chatgpt.com/share/692b524a-ac74-800b-b8a1-e18ae9bd6808
             let titleCell = row.cells[1]; 
             let usersIdCell = row.cells[2]; 
 

@@ -119,8 +119,6 @@ display: flex;
 
 
 
-
-
 .profile-group{background-color: white;
  
  text-align: center;
@@ -319,17 +317,17 @@ table td{
 }
 
 
-
+/*Used ChatGPT for help with making header element stay above the body element */
 .user-header {
-    position: fixed; 
-    top: 0;
+    position: fixed;  /* https://chatgpt.com/share/692b3da7-2038-800b-9621-d5a5288f4482 */
+    top: 0;           /* https://chatgpt.com/share/692b3da7-2038-800b-9621-d5a5288f4482 */
     width: 100%;
     background-color: white;
     display: flex;
     justify-content: flex-start; 
     align-items: center;
     padding: 15px 10px;
-    z-index: 1000; 
+    z-index: 1000;      /* https://chatgpt.com/share/692b3da7-2038-800b-9621-d5a5288f4482 */
 }
 
 .user-header a {
