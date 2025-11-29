@@ -57,8 +57,8 @@ addUserForm.addEventListener("submit", function (error) {
             inputEmail.value = '';
 
             // If the user was added into the users table, redirect to the dashboard page.
-            if (response.direct) {
-        window.location.href = response.direct;
+            if (response.direct) {                 /*used ChatGPT with redirecting to profiles page after adding a user */
+        window.location.href = response.direct;    /*https://chatgpt.com/share/692b4195-1e9c-800b-ac3a-f4a0434829dd*/
     }
         }
         else if (xhttp.readyState == 4 && xhttp.status != 200) {
