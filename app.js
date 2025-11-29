@@ -4,8 +4,8 @@
 require('dotenv').config();
 const express = require('express');
 const app = express();
-PORT = 8719;
-const db = require('./database/db-connector')
+PORT = 8080;
+const db = require('./database/db-connector').pool;
 app.use(express.json());
 const { GoogleGenerativeAI } = require("@google/generative-ai");
 const genAI = new GoogleGenerativeAI("");
@@ -27,41 +27,23 @@ app.use(express.static('public'));
     ROUTES
 */
 // Test database
-app.get('/test-db', (req, res) => {
-    // Define queries
-    query1 = 'DROP TABLE IF EXISTS diagnostic;';
-    query2 = 'CREATE TABLE diagnostic(id INT PRIMARY KEY AUTO_INCREMENT, text VARCHAR(255) NOT NULL);';
-    query3 = 'INSERT INTO diagnostic (text) VALUES ("MySQL is working!")';
-    query4 = 'SELECT * FROM diagnostic;';
-    
-    // Execute every query in an asynchronous manner, we want each query to finish before the next one starts
-
-    // DROP TABLE...
-    db.pool.query(query1, function (err, results, fields){
-
-        // CREATE TABLE...
-        db.pool.query(query2, function(err, results, fields){
-
-            // INSERT INTO...
-            db.pool.query(query3, function(err, results, fields){
-
-                // SELECT *...
-                db.pool.query(query4, function(err, results, fields){
-
-                    // Send the results to the browser
-                    let base = "<h1>MySQL Results:</h1>"
-                    res.send(base + JSON.stringify(results));
-                });
-            });
-        });
-    });
+app.get('/test-db', async (req, res) => {
+    try {
+        await db.promise().query('DROP TABLE IF EXISTS diagnostic;');
+        await db.promise().query('CREATE TABLE diagnostic(id INT PRIMARY KEY AUTO_INCREMENT, text VARCHAR(255) NOT NULL);');
+        await db.promise().query('INSERT INTO diagnostic (text) VALUES ("MySQL is working!")');
+        const [rows] = await db.promise().query('SELECT * FROM diagnostic;');
+        res.send("<h1>MySQL Results:</h1>" + JSON.stringify(rows));
+    } catch (err) {
+        console.error(err);
+        res.status(500).send(`DB error: ${err.message}`);
+    }
 });
 
 const userRoutes = require('./routes/userRoutes');
 const profileRoutes = require('./routes/profileRoutes');
 const groceryListRoutes = require('./routes/groceryListRoutes');
 const groceryListItemRoutes = require('./routes/groceryListItemRoutes');
-
 
 app.use('/', userRoutes);
 app.use('/api/profiles', profileRoutes);
