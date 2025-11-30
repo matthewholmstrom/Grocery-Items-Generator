@@ -4,7 +4,7 @@
 require('dotenv').config();
 const express = require('express');
 const app = express();
-PORT = 2194;
+PORT = 2107;
 const db = require('./database/db-connector')
 app.use(express.json());
 const { GoogleGenerativeAI } = require("@google/generative-ai");
