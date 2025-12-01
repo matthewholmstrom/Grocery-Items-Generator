@@ -1,3 +1,4 @@
+// The foundation and structure for the code in this file was built using the Oregon State University Ecampus' Node JS Starter App https://github.com/osu-cs340-ecampus/nodejs-starter-app
 // Getting the form by its ID.
 let addUserForm = document.getElementById('add-user-form-ajax');
 
