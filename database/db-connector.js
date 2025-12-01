@@ -13,11 +13,12 @@ if (process.env.NODE_ENV === 'production') {
   });
 } else {
   pool = mysql.createPool({
-    connectionLimit : process.env.DB_CONNECTION_LIMIT || 10,
-    host            : process.env.DB_HOST || '127.0.0.1',
-    user            : process.env.DB_USER,
-    password        : process.env.DB_PASS,
-    database        : process.env.DB_NAME
+    connectionLimit : 10,
+    host            : '127.0.0.1',
+    user            : 'root',
+    password        : '',
+    database        : 'foodable',
+    port            : process.env.DB_PORT
   });
 }
 
