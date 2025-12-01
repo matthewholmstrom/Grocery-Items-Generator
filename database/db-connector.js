@@ -1,16 +1,25 @@
-// ./database/db-connector.js
+const mysql = require('mysql2');
+require('dotenv').config(); 
 
-// Get an instance of mysql we can use in the app
-var mysql = require('mysql2')
+let pool;
 
-// Create a 'connection pool' using the provided credentials
-var pool = mysql.createPool({
+if (process.env.NODE_ENV === 'production') {
+  pool = mysql.createPool({
+    connectionLimit : process.env.DB_CONNECTION_LIMIT || 10,
+    user            : process.env.DB_USER,
+    password        : process.env.DB_PASS,
+    database        : process.env.DB_NAME,
+    socketPath      : `/cloudsql/${process.env.INSTANCE_CONNECTION_NAME}`
+  });
+} else {
+  pool = mysql.createPool({
     connectionLimit : 10,
-    host            : 
-    user            :  
-    password        :  
-    database        :  
-})
+    host            : '127.0.0.1',
+    user            : 'root',
+    password        : '',
+    database        : 'foodable',
+    port            : process.env.DB_PORT
+  });
+}
 
-// Export it for use in our applicaiton
 module.exports.pool = pool;
